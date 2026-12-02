@@ -172,7 +172,7 @@ body.on-home .nav .star .dot{transform:scale(0)}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.intro-logo path{animation:none;fill-opacity:1;stroke-width:0;stroke-dashoffset:0}.hi .home-line{animation:none;opacity:1}}
 /* home: imatge líquida (webgl) amb el logo a sobre */
-.fluid{image-rendering:pixelated;position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.fluid{position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .fluid.on{opacity:1}
 html:has(body.on-home),body.on-home{overflow:hidden;height:100%;overscroll-behavior:none}
 body.on-home #v-inici{touch-action:none}
@@ -184,8 +184,8 @@ body.on-home .sb{display:none}
 .guides .gv+.gv{transform-origin:bottom}.guides .gh+.gh{transform-origin:right}
 @keyframes gdraw{to{transform:none}}
 body.flying .guides{opacity:0;transition:opacity .2s}
-#v-inici .hi{min-height:calc(100svh - 120px);justify-content:center;padding-bottom:22svh}@media (max-width:600px){#v-inici .hi{padding-bottom:8svh}}
-#v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:normal;filter:drop-shadow(0 0 18px rgba(0,0,0,.55))}
+#v-inici .hi{min-height:calc(100svh - 120px);justify-content:center;padding-bottom:18svh}@media (max-width:600px){#v-inici .hi{padding-bottom:8svh}}
+#v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:difference}
 .intro-logo.fly{mix-blend-mode:normal!important}
 /* logo del header amagat a la home; apareix quan el gran hi vola */
 body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
@@ -434,7 +434,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    st=st*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
    float l=(texture2D(T,st+vec2(sh,0)).r+texture2D(T,st).r+texture2D(T,st-vec2(sh,0)).r)/3.;vec3 col=vec3(l);
-   vec3 p3=fract(vec3(floor(gl_FragCoord.xy).xyx+floor(t*14.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float nz=fract((p3.x+p3.y)*p3.z);float lv=pow(clamp(col.r*1.08-.02,0.,1.),1.5);float dust=smoothstep(nz-.08,nz+.08,lv);col=vec3(mix(lv,dust,.5));float g=0.;
+   vec3 p3=fract(vec3(floor(gl_FragCoord.xy).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
    gl_FragColor=vec4(col+g,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
@@ -446,7 +446,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    let mx=.5,my=.5,tx=.5,ty=.5,heat=0,t0=0,ready=false;
-   const fit=()=>{const r={width:innerWidth,height:cv.getBoundingClientRect().height||innerHeight},d=Math.min(1,devicePixelRatio||1)*(innerWidth>900?.6:.75);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)};
+   const fit=()=>{const r={width:innerWidth,height:cv.getBoundingClientRect().height||innerHeight},d=Math.min(1,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)};
    const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
      x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
