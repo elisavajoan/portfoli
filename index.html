@@ -194,6 +194,10 @@ body.on-home .sb{display:none}
 .guides .gv+.gv{transform-origin:bottom}.guides .gh+.gh{transform-origin:right}
 @keyframes gdraw{to{transform:none}}
 /* guies a la resta d'apartats: primer es dibuixen les línies, després apareix el contingut */
+/* espai interior entre les guies i el contingut de l'arxiu */
+#v-arxiu{--in:clamp(14px,2vw,28px)}
+#v-arxiu .arxiu-head{padding:calc(var(--in) + 18px) calc(var(--gut) + var(--in)) calc(var(--in) + 6px)}
+#v-arxiu .grid{padding-left:calc(var(--gut) + var(--in));padding-right:calc(var(--gut) + var(--in))}
 .pguides{position:fixed;inset:0;z-index:30;pointer-events:none;mix-blend-mode:difference}
 body.on-home .pguides{display:none}
 .pguides i{position:absolute;background:#fff;opacity:.55}
