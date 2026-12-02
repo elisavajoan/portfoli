@@ -169,6 +169,17 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 .logo{transition:opacity .2s}
 .intro-logo.fly{position:fixed;z-index:45;margin:0;transform-origin:0 0;pointer-events:none;color:#000}
 .intro-logo.fly path{animation:none!important;fill-opacity:1!important;stroke-width:0!important}
+/* cursor: cercle de vidre translúcid */
+@media (hover:hover) and (pointer:fine){
+  html,body,a,button,.hi,.sb,.sb-thumb{cursor:none!important}
+  .cur{position:fixed;left:0;top:0;z-index:100;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
+    background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px) saturate(1.6) contrast(1.1);backdrop-filter:blur(6px) saturate(1.6) contrast(1.1);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),0 4px 14px rgba(0,0,0,.12);transition:width .25s,height .25s,margin .25s,opacity .2s;opacity:0}
+  .cur.on{opacity:1}
+  .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .cur.down{width:26px;height:26px;margin:-13px 0 0 -13px}
+}
+@media not ((hover:hover) and (pointer:fine)){.cur{display:none}}
 </style>
 </head>
 <body>
@@ -239,6 +250,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 </main>
 
 <div class="sb" aria-hidden="true"><div class="sb-thumb"></div></div>
+<div class="cur" aria-hidden="true"></div>
 <nav class="nav mono-up" aria-label="Menú">
   <a class="star" href="#inici" aria-label="Inici"><span class="dot"></span></a>
   <div class="links"><a href="#arxiu">Arxiu</a><a href="#sobre">Sobre mi</a><a href="#contacte">Contacte</a></div>
@@ -371,6 +383,13 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
  const drop=(x,y)=>{if(!pics.length||reduce)return;const im=new Image();im.src=A+pics[k++%pics.length]+"-t.webp";im.alt="";im.style.left=x+"px";im.style.top=y+"px";tr.appendChild(im);setTimeout(()=>im.remove(),1700)};
  box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(last&&Math.hypot(x-last[0],y-last[1])<90)return;last=[x,y];drop(x,y)});
  if(matchMedia("(hover:none)").matches&&!reduce)setInterval(()=>{if(!$("#v-inici").hidden){const r=box.getBoundingClientRect();drop(r.width*(.15+Math.random()*.7),r.height*(.15+Math.random()*.7))}},900)}
+
+/* cursor propi */
+{const c=$(".cur");if(c&&matchMedia("(hover:hover) and (pointer:fine)").matches){let x=-99,y=-99,tx=x,ty=y;
+ addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;c.classList.add("on");c.classList.toggle("big",!!e.target.closest("a,button,.card"))},{passive:true});
+ document.addEventListener("pointerleave",()=>c.classList.remove("on"));
+ addEventListener("pointerdown",()=>c.classList.add("down"));addEventListener("pointerup",()=>c.classList.remove("down"));
+ const loop=()=>{x+=(tx-x)*(reduce?1:.28);y+=(ty-y)*(reduce?1:.28);c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)};loop()}}
 </script>
 </body>
 </html>
