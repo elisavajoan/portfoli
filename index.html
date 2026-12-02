@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--ink:#000;--paper:#fff;--accent:#fff163;--pill:#a6a6a6;--chip:#e6e6e6;--gut:max(24px,env(safe-area-inset-left,0px));--r:18px;
+:root{--bg:#fff;--or:#ff5500;--soft:#fff0e6;--ink:var(--or);--paper:var(--bg);--accent:var(--or);--pill:var(--or);--chip:var(--soft);--gut:max(24px,env(safe-area-inset-left,0px));--r:18px;
   --display:"Archivo","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-html{background:var(--ink);scroll-behavior:smooth}
-body{background:var(--ink);color:var(--paper);font:500 15px/1.45 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--or);font:500 15px/1.45 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{all:unset;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -20,23 +20,23 @@ a{color:inherit}
 
 /* logo */
 .logo{position:fixed;top:0;left:0;right:0;z-index:40;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 12px;
-  font-family:var(--display);font-stretch:125%;font-weight:600;font-size:26px;letter-spacing:.02em;text-transform:uppercase;color:var(--paper);mix-blend-mode:difference;pointer-events:none}
+  font-family:var(--display);font-stretch:125%;font-weight:600;font-size:26px;letter-spacing:.02em;text-transform:uppercase;color:var(--or);pointer-events:none}
 .logo a{text-decoration:none;pointer-events:auto}
 
-/* hero: dos tarjetas que van cambiando de proyecto */
-.hero{height:100svh;min-height:560px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:62px var(--gut) 112px}
-.card{position:relative;border-radius:var(--r);background:var(--accent);color:var(--ink);overflow:hidden;cursor:pointer;display:block;text-align:center}
+/* hero: un rectángulo que va cambiando de proyecto */
+.hero{height:100svh;min-height:560px;display:grid;grid-template-columns:1fr;padding:62px var(--gut) 112px}
+.card{position:relative;border-radius:var(--r);background:var(--or);color:var(--bg);overflow:hidden;cursor:pointer;display:block;text-align:center}
 .card .art{position:absolute;inset:9% 10% 15%;display:grid;place-items:center}
-.card .art>*{grid-area:1/1;max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
+.card .art>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
 .card .art>.on{opacity:1}
 .card .name{position:absolute;left:0;right:0;bottom:22px}
-.card .swap{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:16px}
-@media (max-width:760px){.hero{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:auto;min-height:0;padding-bottom:24px}.card{aspect-ratio:1/1}}
+.card .swap{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:8px;background:var(--bg);color:var(--or);display:grid;place-items:center;font-size:16px}
+@media (max-width:760px){.hero{height:auto;min-height:0;padding-bottom:24px}.hero .card{aspect-ratio:4/5}}
 
 /* declaración */
 .intro{padding:72px var(--gut) 96px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
-.intro p{font-family:var(--display);font-stretch:62%;font-weight:500;font-size:clamp(34px,4.6vw,68px);line-height:1;color:#d9d9d9;max-width:22ch}
-.stamp{border:2px solid #d9d9d9;border-radius:8px;padding:6px 10px;text-align:center;color:#d9d9d9}
+.intro p{font-family:var(--display);font-stretch:62%;font-weight:500;font-size:clamp(34px,4.6vw,68px);line-height:1;color:var(--or);max-width:22ch}
+.stamp{border:2px solid var(--or);border-radius:8px;padding:6px 10px;text-align:center;color:var(--or)}
 .stamp b{display:block;font-family:var(--display);font-stretch:62%;font-weight:800;font-size:54px;line-height:.9}
 @media (max-width:760px){.intro{grid-template-columns:1fr}.stamp{justify-self:start}}
 
@@ -45,9 +45,9 @@ a{color:inherit}
 .band video,.band img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* blanco: què faig */
-.white{background:var(--paper);color:var(--ink)}
+.white{background:var(--bg);color:var(--or)}
 .big{font-size:clamp(84px,20vw,290px);padding:40px var(--gut) 24px}
-.disc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:32px;padding:48px var(--gut);border-top:1px solid #000}
+.disc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:32px;padding:48px var(--gut);border-top:1px solid var(--or)}
 .disc h2{font-size:clamp(56px,7vw,100px)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start;margin-bottom:22px}
 .chips span{background:var(--chip);border-radius:4px;padding:3px 8px;font-size:11px}
@@ -61,8 +61,8 @@ a{color:inherit}
 .arxiu-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:40px var(--gut) 24px}
 .arxiu-head .big{padding:0}
 .filters{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px}
-.filters button{background:var(--chip);border-radius:6px;padding:7px 12px}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--accent)}
+.filters button{background:var(--soft);border-radius:6px;padding:7px 12px}
+.filters button[aria-pressed=true]{background:var(--or);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 var(--gut) 120px}
 .grid .card{aspect-ratio:1/1}
 .grid .card[hidden]{display:none}
@@ -72,19 +72,19 @@ a{color:inherit}
 .contact{padding:72px var(--gut) 150px;display:grid;gap:28px}
 .contact .big{padding:0;color:var(--accent)}
 .contact a{font-family:var(--display);font-stretch:62%;font-weight:700;font-size:clamp(32px,5vw,72px);text-transform:uppercase;text-decoration:none;line-height:1}
-.contact a:hover{color:var(--accent)}
-.contact .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8a8a8a;margin-top:40px}
+.contact a:hover{opacity:.6}
+.contact .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--or);margin-top:40px}
 
 /* menú flotante */
 .nav{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:stretch}
-.nav .star{text-decoration:none;background:var(--accent);color:var(--ink);border-radius:8px;width:62px;display:grid;place-items:center;font-size:30px;line-height:1}
+.nav .star{text-decoration:none;background:var(--or);color:var(--bg);border-radius:8px;width:62px;display:grid;place-items:center;font-size:30px;line-height:1}
 .nav .links{display:flex;background:var(--pill);border-radius:8px;padding:0 6px}
-.nav .links a{padding:13px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.nav .links a:hover{color:#fff}
+.nav .links a{padding:13px 12px;text-decoration:none;color:var(--bg);white-space:nowrap}
+.nav .links a:hover{opacity:.7}
 @media (max-width:420px){.nav .links a{padding:13px 8px;font-size:12px}.nav .star{width:48px}}
 
 /* visor */
-.viewer{position:fixed;inset:0;z-index:60;background:var(--accent);color:var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut) calc(env(safe-area-inset-bottom,0px) + 20px)}
+.viewer{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--or);display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut) calc(env(safe-area-inset-bottom,0px) + 20px)}
 .viewer[hidden]{display:none}
 .viewer .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .viewer .top b{font-size:clamp(32px,4vw,56px)}
@@ -96,7 +96,7 @@ a{color:inherit}
 .viewer .stage{min-height:0;height:100%;display:grid;place-items:center}
 .viewer .stage img,.viewer .stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .viewer .ctl{display:flex;justify-content:center;align-items:center;gap:20px}
-.viewer .btn{background:var(--ink);color:var(--accent);border-radius:8px;padding:9px 14px}
+.viewer .btn{background:var(--or);color:var(--bg);border-radius:8px;padding:9px 14px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .art>*{transition:none}}
 </style>
 </head>
@@ -107,7 +107,6 @@ a{color:inherit}
 <main id="top">
   <section class="hero" aria-label="Projectes destacats">
     <button class="card" id="cardA"><span class="art"></span><span class="name mono-up"></span><span class="swap" aria-hidden="true">↻</span></button>
-    <button class="card" id="cardB"><span class="art"></span><span class="name mono-up"></span><span class="swap" aria-hidden="true">↻</span></button>
   </section>
 
   <section class="intro" id="sobre">
@@ -154,15 +153,15 @@ const A="assets/";
 const PROJECTS=[
   {t:"Bricolage Grotesque Mostra",tag:"editorial",m:["bricolage-portada","bricolage-pliego","bricolage-estilos","bricolage-glifos-1","bricolage-numeros","bricolage-pesos","bricolage-lectura","bricolage-tarjetas"],
    d:"La Bricolage Grotesque és una tipografia que m'encanta i que considero una petita obra d'art. Aquest espècimen neix de les ganes de mostrar-la com es mereix: no com un simple catàleg de caràcters, sinó com un recorregut per tot allò que la fa única. Les seves formes expressives, el contrast entre pesos i la personalitat dels seus glifs es despleguen en làmines que juguen amb l'escala, deixant que la lletra ocupi tot l'espai quan cal i que respiri quan ho necessita. He organitzat els estils, els pesos, els números i els glifs com a capítols, perquè cada pàgina posi el focus en un aspecte concret de la família. L'objectiu era fer visible allò que sovint passa desapercebut: el detall de cada corba, el ritme de cada pes i la riquesa d'una tipografia pensada per ser mirada de prop."},
-  {t:"Apunts Gràfics",tag:"editorial",m:["arts-grafiques-portada","arts-grafiques-abanico","arts-grafiques-sin-anilla-sueltas","arts-grafiques-sin-anilla-espiral","arts-grafiques-detalle","arts-grafiques-capitulo-novoprint"],
+  {t:"Apunts Gràfics",tag:"editorial",m:["arts-grafiques-flash-pila","arts-grafiques-detalle","arts-grafiques-sin-anilla-cascada","arts-grafiques-sin-anilla-espiral","arts-grafiques-sin-anilla-pares","arts-grafiques-sin-anilla-sueltas"],
    d:"Durant el segon curs del grau vam visitar diverses impremtes i tallers del sector de les arts gràfiques. Apunts Gràfics recull tota la informació d'aquelles sortides i l'ordena en un format pensat per ser consultat: fitxes soltes unides per una anella, que es poden separar, combinar i tornar a agrupar. Cada fitxa documenta una forma d'impressió, un format, un paper o un acabat, amb els apunts presos durant la visita i la seva explicació. El projecte funciona alhora com a quadern de camp i com a eina de consulta, i el disseny s'inspira en els mateixos processos que explica. Més que un resum, és una manera de guardar el coneixement adquirit fora de l'aula i de tenir-lo sempre a mà, preparat per tornar-hi cada vegada que calgui triar un paper, una tècnica o un format."},
-  {t:"Monkey Trial",tag:"editorial",m:["monkey-trial-cubiertas","monkey-trial-perspectiva-final","monkey-trial-pliego-contenido","monkey-trial-pliego-dia1","monkey-trial-pliego-dia2","monkey-trial-pliego-dia5","monkey-trial-vertical-3-pliegos-escalonados"],
+  {t:"Monkey Trial",tag:"editorial",m:["monkey-trial-cubiertas-vertical","monkey-trial-pliego-dia1","monkey-trial-vertical-3-pliegos-escalonados","monkey-trial-vertical-3-pliegos","monkey-trial-perspectiva-dia3","monkey-trial-perspectiva-final"],
    d:"L'any 1925, a Dayton (Tennessee), el professor John Scopes va ser jutjat per ensenyar la teoria de l'evolució de Darwin a l'escola. El cas, conegut com el Monkey Trial, va enfrontar públicament dues maneres d'entendre l'origen de l'ésser humà: el creacionisme i l'evolucionisme. Aquest llibre és una versió pròpia feta a partir del TFM d'uns estudiants del màster d'Elisava. La meva proposta estructura el contingut en els set dies del judici, i a cada dia hi conviuen les dues posicions enfrontades, que es contraposen visualment al llarg de les pàgines. Les dues cobertes, una blanca i una negra, resumeixen aquest xoc d'idees, i l'enquadernació cosida a mà reforça el caràcter d'arxiu documental. El resultat és un relat que convida el lector a recórrer el judici dia a dia i a veure com cada argument respon a l'altre."},
   {t:"Caliu",tag:"editorial",m:["caliu-cubierta","caliu-exterior","caliu-origen","caliu-salsa","caliu-revista-desplegada-vertical","caliu-abierta-con-cubierta"],
    d:"Caliu és una revista que vaig fer durant el segon curs del grau, dedicada a Ca Vidal, un restaurant de Perafort amb molta història. Aquest primer número explica la tradició de la casa, els seus orígens i, sobretot, la importància de la seva salsa, la peça que l'ha fet conegut i reconegut arreu. El format és un full plegat que es desplega a poc a poc, com una conversa a taula: cada plec descobreix una part de la història, des dels orígens fins als vins i la salsa, i obert del tot es converteix en un pòster. El nom, Caliu, fa referència a la brasa i a l'escalf de la cuina, però també a les persones que la mantenen viva generació rere generació. La revista vol transmetre aquesta calidesa a través de la fotografia, la tipografia i un to proper i familiar."},
   {t:"A Alcoi",tag:"packaging",m:["alcoi-estudio-vertical","alcoi-sol-vinilo","alcoi-estudio-contra","alcoi-sol-portada-contra","alcoi-estudio-perspectiva","alcoi-sol-vertical"],
    d:"A Alcoi és una proposta de portada per al disc d'Ovidi Montllor, una de les veus més importants de la Nova Cançó. Alcoi va ser una ciutat de fàbriques tèxtils, i el projecte parteix d'aquesta memòria industrial per representar la classe obrera i treballadora que la va fer possible. Les lletres del títol estan fetes amb teixit esfilagarsat: un material gastat i trencat que parla de la feina a les fàbriques, però també de la resistència. En un context en què la cultura catalanoparlant era menystinguda i els cantants de la Nova Cançó patien la censura i l'opressió de l'Estat, la portada vol recordar que aquelles cançons eren també una forma de lluita. El packaging combina un exterior negre i sobri amb una funda de cartró cru, que remet a l'origen humil i treballador de la història que explica."},
-  {t:"Duesaigües",tag:"fotografia",m:["dues-aigues-cubiertas","dues-aigues-aqueducte","dues-aigues-canyes","dues-aigues-cadira","dues-aigues-gris-persp-tren","dues-aigues-gris-vertical-canal-oli","dues-aigues-gris-plano-bn"],
+  {t:"Duesaigües",tag:"fotografia",m:["dues-aigues-gris-persp-poble","dues-aigues-gris-plano-bn","dues-aigues-gris-senyal-cerrado","dues-aigues-gris-text-cerrado","dues-aigues-gris-persp-canyes","dues-aigues-gris-persp-garrafes"],
    d:"Duesaigües és el meu poble d'estiu, un petit poble del Baix Camp enfilat a la muntanya. Durant la Guerra Civil, els republicans van fer caure el pont del poble per aturar les tropes franquistes, que feien servir el tren per transportar els seus recursos. Aquella ferida encara forma part del paisatge i de la memòria de qui hi viu. Aquest fotollibre és un homenatge a la història del poble: un recorregut fotogràfic pels seus racons, les vies del tren, l'aqüeducte, els camps i els objectes quotidians, que mostra com el passat continua present en el dia a dia. El subtítol, Un poble amb cicatriu, resumeix la idea del projecte. La coberta, amb el nom del poble repetit i partit entre la portada i la contraportada, evoca aquesta ruptura i les dues meitats d'una mateixa història."},
   {t:"Cal Besoret",tag:"packaging",m:["cal-besoret-foto2","cal-besoret-botella-crema-calido","cal-besoret-botella-verde-calido","cal-besoret-etiquetas-pila-calido","cal-besoret-foto1","cal-besoret-etiquetas-vertical-calido"],
    d:"Cal Besoret és una ampolla d'oli d'oliva verge en honor a la meva família, que fa oli des de fa moltes generacions i l'elabora a la cooperativa de Riudecanyes. El nom ve del renom de la casa al poble, que la família arrossega per la seva poca estatura. Confesso que el món de l'oli mai m'havia agradat i que de petit sempre m'havia avorrit. Precisament per això, aquest projecte és una manera de fer les paus amb aquesta herència i d'honorar el meu pare i totes les generacions que han treballat la terra abans que ell. L'etiqueta combina una tipografia condensada de gran format amb fotografies dels camps, els olivers i la feina del dia a dia, encaixades dins de les lletres. Hi ha dues versions, crema i verda, que comparteixen un mateix sistema gràfic."},
@@ -191,14 +190,14 @@ const media=(f,cls="",auto=true)=>isV(f)
   ?`<video class="${cls}" src="${A+f}" poster="${A+f.replace(".mp4","-poster.jpg")}" muted loop playsinline ${auto?"autoplay":""} preload="metadata"></video>`
   :`<img class="${cls}" src="${A+f}-t.webp" alt="" loading="lazy" decoding="async">`;
 
-/* hero: la targeta A mostra els projectes parells i la B els senars; canvien per torns */
+/* hero: un sol rectangle que recorre tots els projectes */
 function heroCard(el,list){let i=0;const art=el.querySelector(".art"),nm=el.querySelector(".name");
   art.innerHTML=list.map((p,k)=>media(p.m[0],k?"":"on")).join("");
   const show=n=>{i=(n+list.length)%list.length;[...art.children].forEach((c,k)=>{c.classList.toggle("on",k===i);if(c.tagName==="VIDEO")k===i?c.play().catch(()=>{}):c.pause()});nm.textContent=list[i].t};
   show(0);el.onclick=e=>{if(e.target.closest(".swap"))show(i+1);else openViewer(PROJECTS.indexOf(list[i]))};
   return ()=>show(i+1)}
-const nextA=heroCard($("#cardA"),PROJECTS.filter((_,k)=>k%2===0)),nextB=heroCard($("#cardB"),PROJECTS.filter((_,k)=>k%2===1));
-if(!reduce){let t=0;setInterval(()=>{(t++%2?nextB:nextA)()},2600)}
+const nextA=heroCard($("#cardA"),PROJECTS);
+if(!reduce)setInterval(nextA,2600);
 
 /* què faig */
 $("#disciplines").innerHTML=DISC.map(d=>`<article class="disc"><h2 class="disp">${d.t}</h2>
