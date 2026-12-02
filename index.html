@@ -271,7 +271,7 @@ $("#disciplines").innerHTML=DISC.map(d=>`<article class="disc"><h2>${d.t}</h2>
 
 /* arxiu */
 const grid=$("#grid");
-grid.innerHTML=PROJECTS.map((p,i)=>`<button class="card" data-tag="${p.tag}" data-i="${i}"><span class="art">${media(p.m[0],"on")}</span><span class="name mono-up">${p.t}</span></button>`).join("");
+grid.innerHTML=PROJECTS.map((p,i)=>`<button class="card" data-tag="${p.tag}" data-i="${i}"><span class="art">${media(p.m[0],"on").replace("-t.webp",".webp")}</span><span class="name mono-up">${p.t}</span></button>`).join("");
 grid.querySelectorAll(".card").forEach(c=>c.onclick=()=>openViewer(+c.dataset.i));
 const F={todo:"Tot",editorial:"Editorial",packaging:"Packaging",fotografia:"Fotografia",motion:"Motion graphic"};
 $("#filters").innerHTML=Object.entries(F).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
