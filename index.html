@@ -167,11 +167,12 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .trail img{position:absolute;width:clamp(120px,14vw,220px);height:auto;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:pop 1.6s ease forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.intro-logo path{animation:none;fill-opacity:1;stroke-width:0;stroke-dashoffset:0}.hi .home-line{animation:none;opacity:1}}
-/* home: logo amb distorsió slit-scan (canvas) */
-.glx{position:absolute;z-index:2;pointer-events:none}
-body.glx-on .intro-logo:not(.fly){visibility:hidden}
-body.glx-on .intro-logo:not(.fly) path{animation:none}
-.hi .home-line{animation-delay:3s!important}
+/* home: imatge líquida (webgl) amb el logo a sobre */
+.fluid{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.fluid.on{opacity:1}
+#v-inici .hi{min-height:calc(100svh - 120px)}
+#v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:difference}
+.intro-logo.fly{mix-blend-mode:normal!important}
 /* logo del header amagat a la home; apareix quan el gran hi vola */
 body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 .logo{transition:opacity .2s}
@@ -209,7 +210,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 <main id="top">
   <div class="view" id="v-inici" data-view="inici">
     <div class="hi" id="intro">
-      <div class="trail" id="trail" aria-hidden="true"></div>
+      <canvas class="fluid" id="fluid" aria-hidden="true"></canvas>
       <svg class="intro-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="83 409 2200 866" role="img" aria-hidden="true">
 <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 1833.25 726.226562 C 1835.429688 715.3125 1836.160156 705.855469 1836.160156 694.210938 C 1836.160156 641.101562 1807.054688 612.726562 1751.035156 612.726562 C 1697.921875 612.726562 1637.53125 661.472656 1621.527344 726.226562 Z M 1889.269531 777.15625 L 1611.339844 777.15625 C 1607.695312 791.703125 1606.246094 805.527344 1606.246094 819.355469 C 1606.246094 872.464844 1635.347656 902.300781 1695.007812 902.300781 C 1746.667969 902.300781 1797.601562 865.191406 1809.238281 827.359375 L 1873.261719 827.359375 C 1859.441406 865.191406 1825.976562 903.023438 1793.957031 924.855469 C 1761.21875 946.683594 1727.75 957.589844 1675.363281 957.589844 C 1576.414062 957.589844 1539.304688 893.566406 1539.304688 820.808594 C 1539.304688 779.339844 1547.308594 733.503906 1568.410156 689.847656 C 1608.425781 606.90625 1683.367188 555.246094 1772.128906 555.246094 C 1858.710938 555.246094 1898.734375 609.816406 1898.734375 696.394531 C 1898.734375 721.859375 1895.089844 750.234375 1889.269531 777.15625 "/>
 <path fill="none" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg,#000)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00162554 0.000555569 C 2.182137 10.918743 2.912882 20.379349 2.912882 32.028282 C 2.912882 85.157731 -26.203588 113.543456 -82.244293 113.543456 C -135.37765 113.543456 -195.791102 64.778937 -211.801057 0.000555569 Z M 56.042331 -50.948382 L -221.992408 -50.948382 C -225.638316 -65.500756 -227.088083 -79.3302 -227.088083 -93.163551 C -227.088083 -146.293 -197.975521 -176.140215 -138.292814 -176.140215 C -86.613132 -176.140215 -35.660286 -139.016814 -24.019169 -101.170483 L 40.028468 -101.170483 C 26.202932 -139.016814 -7.274561 -176.863145 -39.306195 -198.703428 C -72.056851 -220.539803 -105.538251 -231.450176 -157.944771 -231.450176 C -256.93139 -231.450176 -294.054791 -167.402539 -294.054791 -94.617225 C -294.054791 -53.132801 -286.04786 -7.279539 -264.938321 36.393212 C -224.907571 119.365968 -149.937839 171.045651 -61.142571 171.045651 C 25.472187 171.045651 65.510752 116.454712 65.510752 29.843863 C 65.510752 4.369394 61.864843 -24.016331 56.042331 -50.948382 Z M 56.042331 -50.948382 " transform="matrix(0.999622, 0, 0, -0.999622, 1833.248375, 726.227118)"/>
@@ -386,10 +387,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 
 /* home: traça del logo i fotos al cursor */
 {const lg=document.querySelector(".intro-logo");lg&&lg.querySelectorAll("path").forEach(p=>{try{p.style.setProperty("--len",Math.ceil(p.getTotalLength()))}catch(e){}});
- const tr=$("#trail"),box=$("#intro"),pics=PROJECTS.flatMap(p=>p.m.filter(f=>!isV(f)).slice(0,2));let k=0,last=null;
- const drop=(x,y)=>{if(!pics.length||reduce)return;const im=new Image();im.src=A+pics[k++%pics.length]+"-t.webp";im.alt="";im.style.left=x+"px";im.style.top=y+"px";tr.appendChild(im);setTimeout(()=>im.remove(),1700)};
- box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(last&&Math.hypot(x-last[0],y-last[1])<90)return;last=[x,y];drop(x,y)});
- if(matchMedia("(hover:none)").matches&&!reduce)setInterval(()=>{if(!$("#v-inici").hidden){const r=box.getBoundingClientRect();drop(r.width*(.15+Math.random()*.7),r.height*(.15+Math.random()*.7))}},900)}
+}
 
 /* cursor propi */
 {const c=$(".cur");if(c&&matchMedia("(hover:hover) and (pointer:fine)").matches){let x=-99,y=-99,tx=x,ty=y;
@@ -398,33 +396,49 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
  addEventListener("pointerdown",()=>c.classList.add("down"));addEventListener("pointerup",()=>c.classList.remove("down"));
  const loop=()=>{x+=(tx-x)*(reduce?1:.28);y+=(ty-y)*(reduce?1:.28);c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)};loop()}}
 
-/* home: distorsió del logo — tires horitzontals desplaçades i estirades que s'assenten; el ratolí la reactiva */
-{const svg=document.querySelector(".intro-logo"),box=$("#intro");
- if(svg&&box&&!reduce&&window.HTMLCanvasElement){
-  const cv=document.createElement("canvas");cv.className="glx";box.appendChild(cv);const g=cv.getContext("2d");
-  const off=document.createElement("canvas"),og=off.getContext("2d");
-  const src=new XMLSerializer().serializeToString(svg).replace(/currentColor/g,"#000").replace(/class="intro-logo"/,"").replace(/stroke="var\(--bg,#000\)"/g,'stroke="none"');
-  const img=new Image();let W=0,H=0,dpr=1,t0=0,mx=-1e4,my=-1e4,heat=0,ready=false;
-  const fit=()=>{const r=svg.getBoundingClientRect(),b=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
-    W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;cv.style.width=r.width+"px";cv.style.height=r.height+"px";
-    cv.style.left=(r.left-b.left)+"px";cv.style.top=(r.top-b.top)+"px";off.width=W;off.height=H;
-    if(img.complete){og.clearRect(0,0,W,H);og.drawImage(img,0,0,W,H)}};
-  img.onload=()=>{ready=true;document.body.classList.add("glx-on");fit();t0=performance.now();requestAnimationFrame(draw)};
-  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(src);
-  addEventListener("resize",fit);
-  box.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*dpr;my=(e.clientY-r.top)*dpr;heat=Math.min(1,heat+.08)});
-  box.addEventListener("pointerleave",()=>{mx=my=-1e4});
-  const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
-  function draw(now){if(!ready)return;requestAnimationFrame(draw);if($("#v-inici").hidden)return;
-    const t=(now-t0)/1000,intro=(1-ease(t/3))*1.3;heat*=.96;
-    g.clearRect(0,0,W,H);const band=Math.max(2,Math.round(3*dpr)),gap=intro>.02||heat>.02?Math.max(1,Math.round(dpr)):0;
-    for(let y=0;y<H;y+=band){
-      const near=Math.exp(-Math.pow((y-my)/(H*.18),2))*heat,amp=intro+near;
-      if(amp<.003){g.drawImage(off,0,y,W,band,0,y,W,band);continue}
-      const n=Math.sin(y*.031+t*6.1)*.6+Math.sin(y*.007-t*2.3)*.4+(Math.random()-.5)*.35*amp;
-      const dx=n*W*.18*amp,sy=Math.min(H-band,Math.max(0,y+Math.sin(y*.012+t*3.7)*H*.35*amp));
-      const sw=W*(1+amp*.6*Math.abs(Math.sin(y*.02+t)));
-      g.drawImage(off,0,sy,W,band,dx-(sw-W)/2,y,sw,band-gap*Math.min(1,amp*4))}
+/* home: foto convertida en líquid — deformació fbm + desenfocament, el ratolí remou */
+{const cv=$("#fluid"),box=$("#intro"),gl=cv&&(cv.getContext("webgl",{premultipliedAlpha:false,antialias:false})||cv.getContext("experimental-webgl"));
+ if(gl){
+  const vs="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 R,I,M;uniform float t,a,h;
+  float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+  float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<5;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
+  void main(){vec2 uv=v;float ar=R.x/R.y,ia=I.x/I.y;vec2 c=uv-.5;
+   if(ar>ia)c.y*=ia/ar;else c.x*=ar/ia;
+   vec2 q=c*vec2(ar,1.)*1.6;
+   vec2 w1=vec2(fb(q+t*.06),fb(q+vec2(5.2,1.3)-t*.05));
+   vec2 w2=vec2(fb(q+3.*w1+vec2(1.7,9.2)+t*.08),fb(q+3.*w1+vec2(8.3,2.8)-t*.07));
+   vec2 m=(uv-M)*vec2(ar,1.);float d=exp(-dot(m,m)*9.)*h;
+   vec2 st=c+(w2-.5)*(.28+a*.9)+normalize(m+1e-4)*d*-.12+vec2(sin(t*.4),cos(t*.33))*.02;
+   st=st*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
+   float sh=.006+a*.02+d*.02;
+   vec3 col=vec3(texture2D(T,st+vec2(sh,0)).r,texture2D(T,st).g,texture2D(T,st-vec2(sh,0)).b);
+   float g=hs(uv*R+t)*.04-.02;
+   gl_FragColor=vec4(col+g,1.);}`;
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
+   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+   const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+   const U=k=>gl.getUniformLocation(pr,k),uR=U("R"),uI=U("I"),uM=U("M"),ut=U("t"),ua=U("a"),uh=U("h");
+   const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   let mx=.5,my=.5,tx=.5,ty=.5,heat=0,t0=0,ready=false;
+   const fit=()=>{const r=box.getBoundingClientRect(),d=Math.min(1.5,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)};
+   const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=256;c.height=Math.round(256*img.height/img.width);
+     x.filter="blur(6px) saturate(1.35)";x.drawImage(img,-12,-12,c.width+24,c.height+24);
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
+     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw)};
+   img.src=A+"fotos/retrat.webp";
+   addEventListener("resize",()=>ready&&fit());
+   box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height;heat=Math.min(1,heat+.05)});
+   const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+   function draw(now){requestAnimationFrame(draw);if($("#v-inici").hidden)return;
+     const t=(now-t0)/1000;mx+=(tx-mx)*.08;my+=(ty-my)*.08;heat*=.985;
+     gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uM,mx,my);gl.uniform1f(ut,reduce?0:t);gl.uniform1f(ua,reduce?0:1-ease(t/3.5));gl.uniform1f(uh,heat);
+     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   }}}
 </script>
 </body>
