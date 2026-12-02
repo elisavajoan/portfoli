@@ -174,6 +174,7 @@ body.on-home .nav .star .dot{transform:scale(0)}
 /* home: imatge líquida (webgl) amb el logo a sobre */
 .fluid{position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .fluid.on{opacity:1}
+video::-webkit-media-controls,video::-webkit-media-controls-enclosure,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
 html:has(body.on-home),body.on-home{overflow:hidden;height:100%;overscroll-behavior:none}
 body.on-home #v-inici{touch-action:none}
 body.on-home .sb{display:none}
@@ -325,7 +326,7 @@ const DISC=[
 
 const $=s=>document.querySelector(s),isV=f=>f.endsWith(".mp4"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const media=(f,cls="",auto=true)=>!f?"":isV(f)
-  ?`<video class="${cls}" src="${A+f}" poster="${A+f.replace(".mp4","-poster.jpg")}" muted loop playsinline ${auto?"autoplay":""} preload="metadata"></video>`
+  ?`<video class="${cls}" disablepictureinpicture src="${A+f}" poster="${A+f.replace(".mp4","-poster.jpg")}" muted loop playsinline ${auto?"autoplay":""} preload="metadata"></video>`
   :`<img class="${cls}" src="${A+f}-t.webp" alt="" loading="lazy" decoding="async">`;
 
 /* hero: un sol rectangle que recorre tots els projectes */
@@ -375,7 +376,7 @@ document.querySelectorAll("video").forEach(v=>io.observe(v));
 
 /* visor */
 let gal=[],gi=0;
-function render(){const f=gal[gi];$("#vstage").innerHTML=!f?"":isV(f)?`<video src="${A+f}" autoplay loop playsinline controls></video>`:`<img src="${A+f}.webp" alt="">`;
+function render(){const f=gal[gi];$("#vstage").innerHTML=!f?"":isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture onclick="this.paused?this.play():this.pause()"></video>`:`<img src="${A+f}.webp" alt="">`;
   $("#vcount").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#vprev").hidden=$("#vnext").hidden=gal.length<2}
 function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";$("#vclose").focus()}
 function closeViewer(){$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
