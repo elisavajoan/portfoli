@@ -170,6 +170,9 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 /* home: imatge líquida (webgl) amb el logo a sobre */
 .fluid{position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .fluid.on{opacity:1}
+html:has(body.on-home),body.on-home{overflow:hidden;height:100%;overscroll-behavior:none}
+body.on-home #v-inici{touch-action:none}
+body.on-home .sb{display:none}
 #v-inici .hi{min-height:calc(100svh - 120px)}
 #v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:difference}
 .intro-logo.fly{mix-blend-mode:normal!important}
