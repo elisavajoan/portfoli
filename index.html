@@ -93,6 +93,11 @@ a{color:inherit}
 .viewer .body:has(.desc:empty){grid-template-columns:1fr}.viewer .stage:empty{display:none}.viewer [hidden]{display:none!important}.viewer .body:has(.stage:empty){grid-template-columns:1fr}
 .viewer .desc{max-width:52ch;font-size:15px;line-height:1.5;max-height:100%;overflow:auto}
 .viewer .desc:empty{display:none}
+.viewer .info{display:grid;gap:14px;align-content:center;min-height:0;max-height:100%}
+.viewer .info h2{font-size:clamp(28px,3vw,40px);font-weight:300;line-height:1.05;margin:0}
+body.viewing .logo{z-index:70;opacity:1!important;pointer-events:auto}
+.viewer .stage img,.viewer .stage video{animation:vfade .7s ease}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
 @media (max-width:860px){.viewer .desc{max-height:none;overflow:visible}.viewer{overflow:auto;grid-template-rows:auto auto auto}.viewer .body{grid-template-columns:1fr;gap:20px}.viewer .stage{max-height:60vh}}
 .viewer .stage{min-height:0;height:100%;display:grid;place-items:center}
 .viewer .stage img,.viewer .stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -174,6 +179,7 @@ body.on-home .nav .star .dot{transform:scale(0)}
 /* home: imatge líquida (webgl) amb el logo a sobre */
 .fluid{position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .fluid.on{opacity:1}
+body.mask-on #v-inici .intro-logo:not(.fly),body.mask-on #v-inici .home-line,body.mask-on .guides{visibility:hidden}
 video::-webkit-media-controls,video::-webkit-media-controls-enclosure,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
 html:has(body.on-home),body.on-home{overflow:hidden;height:100%;overscroll-behavior:none}
 body.on-home #v-inici{touch-action:none}
@@ -196,11 +202,11 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 /* cursor: cercle de vidre translúcid */
 @media (hover:hover) and (pointer:fine){
   html,body,a,button,.hi,.sb,.sb-thumb{cursor:none!important}
-  .cur{position:fixed;left:0;top:0;z-index:100;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;
+  .cur{position:fixed;left:0;top:0;z-index:100;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;
     background:#fff;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,opacity .2s;opacity:0}
   .cur.on{opacity:1}
-  .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
-  .cur.down{width:26px;height:26px;margin:-13px 0 0 -13px}
+  .cur.big{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .cur.down{width:12px;height:12px;margin:-6px 0 0 -6px}
 }
 @media not ((hover:hover) and (pointer:fine)){.cur{display:none}}
 </style>
@@ -280,8 +286,8 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 </nav>
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
-  <div class="top"><b class="disp" id="vt"></b><button class="btn mono-up" id="vclose">Tancar</button></div>
-  <div class="body"><div class="stage" id="vstage"></div><p class="desc" id="vdesc"></p></div>
+  <div class="top"><span></span><button class="btn mono-up" id="vclose">Tancar</button></div>
+  <div class="body"><div class="stage" id="vstage"></div><div class="info"><h2 class="disp" id="vt"></h2><p class="desc" id="vdesc"></p></div></div>
   <div class="ctl mono-up"><button class="btn" id="vprev" aria-label="Anterior">←</button><span id="vcount"></span><button class="btn" id="vnext" aria-label="Següent">→</button></div>
 </div>
 
@@ -290,7 +296,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
    Projectes: la primera peça és la portada. Imatge "nom" → assets/nom.webp ; vídeo "nom.mp4" → assets/nom.mp4 */
 const A="assets/";
 const PROJECTS=[
-  {t:"Bricolage Grotesque Mostra",tag:"editorial",m:["bricolage-glifos-1-perspectiva","bricolage-lamina-interior-2-3","bricolage-numeros-perspectiva","bricolage-estilos-perspectiva"],
+  {t:"Bricolage Grotesque Mostra",tag:"editorial",m:["bricolage-tarjetas-textura","bricolage-glifos-1-perspectiva","bricolage-lamina-interior-2-3","bricolage-numeros-perspectiva","bricolage-estilos-perspectiva"],
    d:"La Bricolage Grotesque és una tipografia que m'encanta i que considero una petita obra d'art. Aquest espècimen neix de les ganes de mostrar-la com es mereix: no com un simple catàleg de caràcters, sinó com un recorregut per tot allò que la fa única. Les seves formes expressives, el contrast entre pesos i la personalitat dels seus glifs es despleguen en làmines que juguen amb l'escala, deixant que la lletra ocupi tot l'espai quan cal i que respiri quan ho necessita. He organitzat els estils, els pesos, els números i els glifs com a capítols, perquè cada pàgina posi el focus en un aspecte concret de la família. L'objectiu era fer visible allò que sovint passa desapercebut: el detall de cada corba, el ritme de cada pes i la riquesa d'una tipografia pensada per ser mirada de prop."},
   {t:"Apunts Gràfics",tag:"editorial",m:["arts-grafiques-sin-anilla-espiral","arts-grafiques-sin-anilla-cascada","arts-grafiques-sin-anilla-pares","arts-grafiques-sin-anilla-sueltas","arts-grafiques-flash-pila","arts-grafiques-detalle"],
    d:"Durant el segon curs del grau vam visitar diverses impremtes i tallers del sector de les arts gràfiques. Apunts Gràfics recull tota la informació d'aquelles sortides i l'ordena en un format pensat per ser consultat: fitxes soltes unides per una anella, que es poden separar, combinar i tornar a agrupar. Cada fitxa documenta una forma d'impressió, un format, un paper o un acabat, amb els apunts presos durant la visita i la seva explicació. El projecte funciona alhora com a quadern de camp i com a eina de consulta, i el disseny s'inspira en els mateixos processos que explica. Més que un resum, és una manera de guardar el coneixement adquirit fora de l'aula i de tenir-lo sempre a mà, preparat per tornar-hi cada vegada que calgui triar un paper, una tècnica o un format."},
@@ -375,12 +381,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.close
 document.querySelectorAll("video").forEach(v=>io.observe(v));
 
 /* visor */
-let gal=[],gi=0;
+let gal=[],gi=0,atm=0;
+/* carrusel automàtic: cada imatge 3,5 s, els vídeos 8 s */
+function auto(){clearTimeout(atm);if(gal.length<2||$("#viewer").hidden)return;atm=setTimeout(()=>{gi=(gi+1)%gal.length;render();auto()},isV(gal[gi])?8000:3500)}
+addEventListener("hashchange",()=>{if(!$("#viewer").hidden)closeViewer()});
 function render(){const f=gal[gi];$("#vstage").innerHTML=!f?"":isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture onclick="this.paused?this.play():this.pause()"></video>`:`<img src="${A+f}.webp" alt="">`;
   $("#vcount").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#vprev").hidden=$("#vnext").hidden=gal.length<2}
-function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";$("#vclose").focus()}
-function closeViewer(){$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
-$("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render()};
+function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("viewing");auto();$("#vclose").focus()}
+function closeViewer(){clearTimeout(atm);document.body.classList.remove("viewing");$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
+$("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render();auto()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render();auto()};
 addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")$("#vnext").click();if(e.key==="ArrowLeft")$("#vprev").click()});
 
 /* scrollbar propi */
@@ -421,7 +430,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 {const cv=$("#fluid"),box=$("#intro"),gl=cv&&(cv.getContext("webgl",{premultipliedAlpha:false,antialias:false})||cv.getContext("experimental-webgl"));
  if(gl){
   const vs="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
-  const fs=`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 R,I,M;uniform float t,a,h;
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D T,K;uniform vec2 R,I,M;uniform float t,a,h;
   float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
   float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<3;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
@@ -436,7 +445,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float sh=.002+a*.02+d*.02;
    float l=(texture2D(T,st+vec2(sh,0)).r+texture2D(T,st).r+texture2D(T,st-vec2(sh,0)).r)/3.;vec3 col=vec3(l);
    vec3 p3=fract(vec3(floor(gl_FragCoord.xy).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
-   float L=clamp(col.r+g,0.,1.);gl_FragColor=vec4(mix(vec3(.055,.047,.043),vec3(.945,.408,.165),smoothstep(0.,1.,L)),1.);}`;
+   float L=clamp(col.r+g,0.,1.);vec3 o=mix(vec3(.055,.047,.043),vec3(.945,.408,.165),smoothstep(0.,1.,L));float lu=dot(o,vec3(.299,.587,.114));o=mix(o,vec3(1.-smoothstep(.3,.42,lu)),texture2D(K,v).a);gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
@@ -446,12 +455,33 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.activeTexture(gl.TEXTURE1);const ktx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,ktx);
+   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.uniform1i(U("K"),1);gl.activeTexture(gl.TEXTURE0);
+   /* màscara: logo, text i guies es pinten dins el shader com a diferència només en blanc o negre */
+   const mc=document.createElement("canvas"),mg=mc.getContext("2d"),lg=document.querySelector(".intro-logo"),hl=document.querySelector(".hi .home-line"),gd=$("#guides");
+   const lsrc=new XMLSerializer().serializeToString(lg).replace(/currentColor/g,"#fff").replace(/class="intro-logo"/,"").replace(/stroke="var\(--bg,#000\)"/g,'stroke="none"');
+   const limg=new Image();let lok=false,dirty=true;limg.onload=()=>{lok=true;dirty=true};limg.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(lsrc);
+   const E=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+   function drawMask(t){const W=cv.width,H=cv.height,k=W/innerWidth;if(mc.width!==W||mc.height!==H){mc.width=W;mc.height=H}
+     mg.setTransform(1,0,0,1,0,0);mg.clearRect(0,0,W,H);mg.setTransform(k,0,0,k,0,0);mg.fillStyle="#fff";
+     if(lok){const r=lg.getBoundingClientRect();mg.globalAlpha=reduce?1:E((t-.2)/1.2);mg.drawImage(limg,r.left,r.top,r.width,r.height)}
+     if(hl){const r=hl.getBoundingClientRect(),cs=getComputedStyle(hl);mg.globalAlpha=reduce?1:E((t-1.6)/.9);
+       mg.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;try{mg.letterSpacing=cs.letterSpacing}catch(e){}
+       mg.textAlign="center";mg.textBaseline="middle";const tx_=cs.textTransform==="lowercase"?hl.textContent.toLowerCase():hl.textContent;
+       mg.fillText(tx_,r.left+r.width/2,r.top+r.height/2+(reduce?0:8*(1-E((t-1.6)/.9))))}
+     if(gd){const [a1,a2,b1,b2]=gd.children,w=innerWidth,h=innerHeight,pv=reduce?1:E((t-.2)/1.4),ph=reduce?1:E((t-.5)/1.4);mg.globalAlpha=.85;
+       const x1=parseFloat(a1.style.left)||0,x2=parseFloat(a2.style.left)||0,y1=parseFloat(b1.style.top)||0,y2=parseFloat(b2.style.top)||0,l=1/k;
+       mg.fillRect(x1,0,l,h*pv);mg.fillRect(x2,h*(1-pv),l,h*pv);mg.fillRect(0,y1,w*ph,l);mg.fillRect(w*(1-ph),y2,w*ph,l)}
+     gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mc);gl.activeTexture(gl.TEXTURE0)}
+   addEventListener("hashchange",()=>{dirty=true;setTimeout(()=>dirty=true,120)});addEventListener("load",()=>dirty=true);
    let mx=.5,my=.5,tx=.5,ty=.5,heat=0,t0=0,ready=false;
-   const fit=()=>{const r={width:innerWidth,height:cv.getBoundingClientRect().height||innerHeight},d=Math.min(1,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)};
+   const fit=()=>{const r={width:innerWidth,height:cv.getBoundingClientRect().height||innerHeight},d=Math.min(1,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height);dirty=true};
    const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
      x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
-     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw)};
+     ready=true;fit();t0=performance.now();cv.classList.add("on");document.body.classList.add("mask-on");requestAnimationFrame(draw)};
    img.src=A+"fotos/home-bn.webp";
    addEventListener("resize",()=>ready&&fit());
    addEventListener("pointermove",e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight;heat=Math.min(1,heat+.05)});
@@ -459,6 +489,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    let lastF=0;function draw(now){requestAnimationFrame(draw);if($("#v-inici").hidden||document.hidden||now-lastF<32)return;lastF=now;
      const t=(now-t0)/1000;mx+=(tx-mx)*.08;my+=(ty-my)*.08;heat*=.985;
      gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uM,mx,my);gl.uniform1f(ut,reduce?0:t);gl.uniform1f(ua,reduce?0:1-ease(t/3.5));gl.uniform1f(uh,heat);
+     if(dirty||t<3.6){drawMask(t);if(t>=3.6)dirty=false}
      gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   }}}
 </script>
