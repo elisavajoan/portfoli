@@ -184,8 +184,8 @@ body.on-home .sb{display:none}
 .guides .gv+.gv{transform-origin:bottom}.guides .gh+.gh{transform-origin:right}
 @keyframes gdraw{to{transform:none}}
 body.flying .guides{opacity:0;transition:opacity .2s}
-#v-inici .hi{min-height:calc(100svh - 120px)}
-#v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:difference}
+#v-inici .hi{min-height:calc(100svh - 120px);justify-content:flex-start;padding-top:max(60px,14svh)}
+#v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:normal;filter:drop-shadow(0 0 18px rgba(0,0,0,.55))}
 .intro-logo.fly{mix-blend-mode:normal!important}
 /* logo del header amagat a la home; apareix quan el gran hi vola */
 body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
@@ -413,8 +413,8 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 /* home: guies com a la coberta del llibre — retícula fina al voltant del logo */
 {const G=$("#guides"),lg=document.querySelector(".intro-logo");if(G&&lg){const [v1,v2,h1,h2]=G.children;
  const set=()=>{if($("#v-inici").hidden)return;const r=lg.getBoundingClientRect(),p=r.width*.04;
-  v1.style.left=Math.round(r.left-p)+"px";v2.style.left=Math.round(r.right+p)+"px";h1.style.top=Math.round(r.top-p)+"px";h2.style.top=Math.round(r.bottom+p*.5)+"px"};
- set();addEventListener("resize",set);addEventListener("hashchange",()=>setTimeout(set,50));addEventListener("load",set)}}
+  v1.style.left=Math.round(r.left-p)+"px";v2.style.left=Math.round(r.right+p)+"px";h1.style.top=Math.round(r.top-p)+"px";h2.style.top=Math.round(Math.max(r.bottom,(document.querySelector(".hi .home-line")||lg).getBoundingClientRect().bottom)+p)+"px"};
+ set();setTimeout(set,300);addEventListener("resize",set);addEventListener("hashchange",()=>setTimeout(set,50));addEventListener("load",set)}}
 
 /* home: foto convertida en líquid — deformació fbm + desenfocament, el ratolí remou */
 {const cv=$("#fluid"),box=$("#intro"),gl=cv&&(cv.getContext("webgl",{premultipliedAlpha:false,antialias:false})||cv.getContext("experimental-webgl"));
@@ -434,7 +434,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    st=st*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
    float l=(texture2D(T,st+vec2(sh,0)).r+texture2D(T,st).r+texture2D(T,st-vec2(sh,0)).r)/3.;vec3 col=vec3(l);
-   vec3 p3=fract(vec3(floor(uv*R).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
+   vec3 p3=fract(vec3(floor(gl_FragCoord.xy/1.4).xyx+floor(t*14.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float nz=fract((p3.x+p3.y)*p3.z);float lv=pow(clamp(col.r*1.08-.02,0.,1.),1.5);float dust=smoothstep(nz-.08,nz+.08,lv);col=vec3(dust*.82+lv*.22);float g=0.;
    gl_FragColor=vec4(col+g,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
