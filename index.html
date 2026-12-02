@@ -20,17 +20,17 @@ a{color:inherit}
 .logo{position:fixed;top:0;left:0;right:0;z-index:40;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 12px;
   font-family:var(--display);font-stretch:125%;font-weight:600;font-size:26px;letter-spacing:.02em;text-transform:uppercase;color:var(--or);pointer-events:none}
 .logo a{text-decoration:none;pointer-events:auto}
-.logo a{display:inline-block;color:var(--or)}.logo svg{display:block;height:clamp(56px,7vw,96px);width:auto}
+.logo a{display:inline-block;color:var(--or)}.logo svg{display:block;height:clamp(34px,3.6vw,50px);width:auto}
 
 /* hero: un rectángulo que va cambiando de proyecto */
-.hero{height:100svh;min-height:560px;display:grid;grid-template-columns:1fr;padding:calc(clamp(56px,7vw,96px) + 28px) var(--gut) 112px}
+.hero{height:100svh;min-height:560px;display:grid;grid-template-columns:1fr;padding:calc(clamp(34px,3.6vw,50px) + 28px) var(--gut) 112px}
 .card{position:relative;border-radius:var(--r);background:var(--or);color:var(--bg);overflow:hidden;cursor:pointer;display:block;text-align:center}
 .card .art{position:absolute;inset:9% 10% 15%;display:grid;place-items:center}
 .card .art>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
 .card .art>.on{opacity:1}
 .card .name{position:absolute;left:0;right:0;bottom:22px}
 .card .swap{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:8px;background:var(--bg);color:var(--or);display:grid;place-items:center;font-size:16px}
-.hero .card .art{inset:0}.hero .card .art>*{object-fit:cover}
+.hero .card .art{inset:0}.hero .tile{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;overflow:hidden;background:#000}.hero .tile.r2{grid-template-rows:repeat(2,minmax(0,1fr))}.hero .tile video{height:100%;width:auto;aspect-ratio:1/1;object-fit:cover;display:block}.hero .card .art>*{object-fit:cover}
 .hero .card .name{z-index:1;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}.hero .card .swap{z-index:1}
 @media (max-width:760px){.hero{height:auto;min-height:0;padding-bottom:24px}.hero .card{aspect-ratio:3/2}}
 
@@ -187,7 +187,7 @@ const PROJECTS=[
    d:"Elisava 2026 Postcard va néixer d'un encàrrec per als estudiants de segon de Disseny Gràfic: crear una animació per felicitar l'any 2026 a tota la comunitat d'Elisava i publicar-la al seu compte d'Instagram. La meva proposta va ser una de les seleccionades. La peça es construeix a partir de la xifra 2026 i del nom de l'escola, en una composició clara i directa que es pot llegir d'un cop d'ull mentre es fa scroll. Unes cintes de colors travessen el format i s'hi mouen al ritme de l'animació, com si embolcallessin el nou any per regalar-lo. El repte era fer una felicitació breu, que funcionés en el format vertical del mòbil i que transmetés l'energia d'un nou inici a tota la comunitat de l'escola: estudiants, professors i antics alumnes."},
   {t:"Raly Visuals",tag:"motion",h:"raly.mp4",m:["raly.mp4"],
    d:"Raly Visuals és un projecte de visuals que vaig crear de manera fictícia per a l'artista Raly. La idea era imaginar l'univers visual que podria acompanyar la seva música en directe i a les xarxes: imatges en moviment pensades per projectar-se darrere l'escenari durant un concert, i també per viure en format curt a les plataformes digitals. Sense un encàrrec real, el repte era escoltar la seva música i traduir-ne el ritme, l'energia i l'atmosfera en imatge, perquè so i visual funcionessin com una sola cosa. Vaig treballar les textures, el color i el moviment com si fossin part de la mateixa cançó, amb transicions que acompanyen els canvis d'intensitat del tema. El projecte és alhora un exercici de motion graphics i una proposta d'identitat visual per a un artista, que mostra com el disseny pot ampliar l'experiència d'escoltar música."},
-  {t:"Tipografia cinètica",tag:"motion",h:"tipo-cinetica.mp4",m:["tipo-cinetica.mp4"],
+  {t:"Tipografia cinètica",tag:"motion",h:"tipo-cinetica.mp4",tile:2,m:["tipo-cinetica.mp4"],
    d:""},
   {t:"Gràcies",tag:"motion",h:"gracies.mp4",m:["gracies.mp4"],
    d:""}
@@ -208,8 +208,8 @@ const media=(f,cls="",auto=true)=>!f?"":isV(f)
 
 /* hero: un sol rectangle que recorre tots els projectes */
 function heroCard(el,list){let i=0;const art=el.querySelector(".art"),nm=el.querySelector(".name");
-  art.innerHTML=list.map((p,k)=>media(p.h||p.m[0],k?"":"on")).join("").replaceAll("-t.webp",".webp");
-  const show=n=>{i=(n+list.length)%list.length;[...art.children].forEach((c,k)=>{c.classList.toggle("on",k===i);if(c.tagName==="VIDEO")k===i?c.play().catch(()=>{}):c.pause()});nm.textContent=list[i].t};
+  art.innerHTML=list.map((p,k)=>p.tile?`<div class="tile r${p.tile}${k?"":" on"}">${Array(p.tile*8).fill(media(p.h,"",false)).join("")}</div>`:media(p.h||p.m[0],k?"":"on")).join("").replaceAll("-t.webp",".webp");
+  const show=n=>{i=(n+list.length)%list.length;[...art.children].forEach((c,k)=>{c.classList.toggle("on",k===i);(c.tagName==="VIDEO"?[c]:[...c.querySelectorAll("video")]).forEach(v=>k===i?v.play().catch(()=>{}):v.pause())});nm.textContent=list[i].t};
   show(0);el.onclick=e=>{if(e.target.closest(".swap"))show(i+1);else openViewer(PROJECTS.indexOf(list[i]))};
   return ()=>show(i+1)}
 const nextA=heroCard($("#cardA"),PROJECTS.filter(p=>p.m.length));
