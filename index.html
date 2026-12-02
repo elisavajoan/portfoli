@@ -96,8 +96,12 @@ a{color:inherit}
 .viewer .info{display:grid;gap:14px;align-content:center;min-height:0;max-height:100%}
 .viewer .info h2{font-size:clamp(28px,3vw,40px);font-weight:300;line-height:1.05;margin:0}
 body.viewing .logo{z-index:70;opacity:1!important;pointer-events:auto}
-.viewer .stage img,.viewer .stage video{animation:vfade .7s ease}
-@keyframes vfade{from{opacity:0}to{opacity:1}}
+#vprev,#vnext{display:none!important}
+.viewer .stage{overflow:hidden}
+.viewer .stage .s-in{animation:slin 1.1s cubic-bezier(.77,0,.18,1) both;z-index:2}
+.viewer .stage .s-out{animation:slout 1.1s cubic-bezier(.77,0,.18,1) both;z-index:1}
+@keyframes slin{from{clip-path:inset(0 0 0 100%);transform:translateX(12%) scale(1.08)}to{clip-path:inset(0);transform:none}}
+@keyframes slout{from{transform:none;filter:brightness(1)}to{transform:translateX(-18%) scale(.96);filter:brightness(.6)}}
 @media (max-width:860px){.viewer .desc{max-height:none;overflow:visible}.viewer{overflow:auto;grid-template-rows:auto auto auto}.viewer .body{grid-template-columns:1fr;gap:20px}.viewer .stage{max-height:60vh}}
 .viewer .stage{min-height:0;height:100%;display:grid;place-items:center}
 .viewer .stage img,.viewer .stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
@@ -382,13 +386,17 @@ document.querySelectorAll("video").forEach(v=>io.observe(v));
 /* visor */
 let gal=[],gi=0,atm=0;
 /* carrusel automàtic: cada imatge 3,5 s, els vídeos 8 s */
-function auto(){clearTimeout(atm);if(gal.length<2||$("#viewer").hidden)return;atm=setTimeout(()=>{gi=(gi+1)%gal.length;render();auto()},isV(gal[gi])?8000:3500)}
+function auto(){clearTimeout(atm);if(gal.length<2||$("#viewer").hidden)return;atm=setTimeout(()=>{gi=(gi+1)%gal.length;render(1);auto()},isV(gal[gi])?8000:3500)}
 addEventListener("hashchange",()=>{if(!$("#viewer").hidden)closeViewer()});
-function render(){const f=gal[gi];$("#vstage").innerHTML=!f?"":isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture onclick="this.paused?this.play():this.pause()"></video>`:`<img src="${A+f}.webp" alt="">`;
+function render(slide){const f=gal[gi],st=$("#vstage");if(!f){st.innerHTML="";return}
+  const el=document.createRange().createContextualFragment(isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture onclick="this.paused?this.play():this.pause()"></video>`:`<img src="${A+f}.webp" alt="">`).firstElementChild;
+  const old=[...st.children],go=()=>{if(slide&&old.length&&!reduce){old.forEach(o=>{o.classList.add("s-out");setTimeout(()=>o.remove(),1100)});el.classList.add("s-in")}else old.forEach(o=>o.remove());st.appendChild(el)};
+  if(slide&&el.tagName==="IMG"&&el.decode)el.decode().catch(()=>{}).finally(go);else go();
+  {const nx=gal[(gi+1)%gal.length];if(nx&&!isV(nx))new Image().src=A+nx+".webp"}
   $("#vcount").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#vprev").hidden=$("#vnext").hidden=gal.length<2}
 function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("viewing");auto();$("#vclose").focus()}
 function closeViewer(){clearTimeout(atm);document.body.classList.remove("viewing");$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
-$("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render();auto()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render();auto()};
+$("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render(1);auto()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render(1);auto()};
 addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")$("#vnext").click();if(e.key==="ArrowLeft")$("#vprev").click()});
 
 /* scrollbar propi */
