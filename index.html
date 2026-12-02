@@ -164,6 +164,11 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .trail img{position:absolute;width:clamp(120px,14vw,220px);height:auto;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:pop 1.6s ease forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.intro-logo path{animation:none;fill-opacity:1;stroke-width:0;stroke-dashoffset:0}.hi .home-line{animation:none;opacity:1}}
+/* logo del header amagat a la home; apareix quan el gran hi vola */
+body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
+.logo{transition:opacity .2s}
+.intro-logo.fly{position:fixed;z-index:45;margin:0;transform-origin:0 0;pointer-events:none;color:#000}
+.intro-logo.fly path{animation:none!important;fill-opacity:1!important;stroke-width:0!important}
 </style>
 </head>
 <body>
@@ -313,10 +318,19 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)
 /* navegació entre apartats: cada un recorda on t'havies quedat */
 const VIEWS=["inici","arxiu","sobre","contacte"],pos={};let cur=null;
 function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"inici";if(v===cur)return;
-  cur=v;
+  const prev=cur,big=document.querySelector(".intro-logo"),from=prev==="inici"&&big?big.getBoundingClientRect():null;
+  cur=v;document.body.classList.toggle("on-home",v==="inici");
   document.querySelectorAll(".view").forEach(el=>{const on=el.dataset.view===v;el.hidden=!on;el.querySelectorAll("video").forEach(x=>on?(x.closest(".art,.tile")&&!x.closest(".on")?0:x.play().catch(()=>{})):x.pause())});
   document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  scrollTo({top:pos[v]||0,behavior:"instant"})}
+  scrollTo({top:pos[v]||0,behavior:"instant"});
+  if(from&&v!=="inici"&&!reduce)flyLogo(big,from)}
+/* el logo gran vola i s'encongeix fins al header */
+function flyLogo(big,r){const hd=document.querySelector(".logo svg"),to=hd.getBoundingClientRect(),c=big.cloneNode(true);
+  c.classList.add("fly");Object.assign(c.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
+  document.body.appendChild(c);document.body.classList.add("flying");
+  const sx=to.width/r.width,dx=to.left-r.left,dy=to.top-r.top;
+  c.animate([{transform:"none"},{transform:`translate(${dx}px,${dy}px) scale(${sx})`}],{duration:850,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"})
+   .finished.then(()=>{document.body.classList.remove("flying");c.remove()})}
 let switching=false;addEventListener("scroll",()=>{if(cur&&!switching)pos[cur]=scrollY},{passive:true});
 addEventListener("hashchange",()=>{switching=true;go();requestAnimationFrame(()=>requestAnimationFrame(()=>switching=false))});go();
 filter("todo");
