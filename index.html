@@ -436,7 +436,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float sh=.002+a*.02+d*.02;
    float l=(texture2D(T,st+vec2(sh,0)).r+texture2D(T,st).r+texture2D(T,st-vec2(sh,0)).r)/3.;vec3 col=vec3(l);
    vec3 p3=fract(vec3(floor(gl_FragCoord.xy).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
-   gl_FragColor=vec4(col+g,1.);}`;
+   float L=clamp(col.r+g,0.,1.);gl_FragColor=vec4(mix(vec3(.055,.047,.043),vec3(.945,.408,.165),smoothstep(0.,1.,L)),1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
