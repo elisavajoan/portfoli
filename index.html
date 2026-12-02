@@ -177,6 +177,13 @@ body.on-home .nav .star .dot{transform:scale(0)}
 html:has(body.on-home),body.on-home{overflow:hidden;height:100%;overscroll-behavior:none}
 body.on-home #v-inici{touch-action:none}
 body.on-home .sb{display:none}
+.guides{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:difference}
+.guides i{position:absolute;background:#fff;opacity:.85}
+.guides .gv{top:0;bottom:0;width:1px;transform:scaleY(0);transform-origin:top;animation:gdraw 1.4s cubic-bezier(.7,0,.2,1) .2s forwards}
+.guides .gh{left:0;right:0;height:1px;transform:scaleX(0);transform-origin:left;animation:gdraw 1.4s cubic-bezier(.7,0,.2,1) .5s forwards}
+.guides .gv+.gv{transform-origin:bottom}.guides .gh+.gh{transform-origin:right}
+@keyframes gdraw{to{transform:none}}
+body.flying .guides{opacity:0;transition:opacity .2s}
 #v-inici .hi{min-height:calc(100svh - 120px)}
 #v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:difference}
 .intro-logo.fly{mix-blend-mode:normal!important}
@@ -217,7 +224,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 <main id="top">
   <div class="view" id="v-inici" data-view="inici">
     <div class="hi" id="intro">
-      <canvas class="fluid" id="fluid" aria-hidden="true"></canvas>
+      <canvas class="fluid" id="fluid" aria-hidden="true"></canvas><div class="guides" id="guides" aria-hidden="true"><i class="gv"></i><i class="gv"></i><i class="gh"></i><i class="gh"></i></div>
       <svg class="intro-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="83 409 2200 866" role="img" aria-hidden="true">
 <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 1833.25 726.226562 C 1835.429688 715.3125 1836.160156 705.855469 1836.160156 694.210938 C 1836.160156 641.101562 1807.054688 612.726562 1751.035156 612.726562 C 1697.921875 612.726562 1637.53125 661.472656 1621.527344 726.226562 Z M 1889.269531 777.15625 L 1611.339844 777.15625 C 1607.695312 791.703125 1606.246094 805.527344 1606.246094 819.355469 C 1606.246094 872.464844 1635.347656 902.300781 1695.007812 902.300781 C 1746.667969 902.300781 1797.601562 865.191406 1809.238281 827.359375 L 1873.261719 827.359375 C 1859.441406 865.191406 1825.976562 903.023438 1793.957031 924.855469 C 1761.21875 946.683594 1727.75 957.589844 1675.363281 957.589844 C 1576.414062 957.589844 1539.304688 893.566406 1539.304688 820.808594 C 1539.304688 779.339844 1547.308594 733.503906 1568.410156 689.847656 C 1608.425781 606.90625 1683.367188 555.246094 1772.128906 555.246094 C 1858.710938 555.246094 1898.734375 609.816406 1898.734375 696.394531 C 1898.734375 721.859375 1895.089844 750.234375 1889.269531 777.15625 "/>
 <path fill="none" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg,#000)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00162554 0.000555569 C 2.182137 10.918743 2.912882 20.379349 2.912882 32.028282 C 2.912882 85.157731 -26.203588 113.543456 -82.244293 113.543456 C -135.37765 113.543456 -195.791102 64.778937 -211.801057 0.000555569 Z M 56.042331 -50.948382 L -221.992408 -50.948382 C -225.638316 -65.500756 -227.088083 -79.3302 -227.088083 -93.163551 C -227.088083 -146.293 -197.975521 -176.140215 -138.292814 -176.140215 C -86.613132 -176.140215 -35.660286 -139.016814 -24.019169 -101.170483 L 40.028468 -101.170483 C 26.202932 -139.016814 -7.274561 -176.863145 -39.306195 -198.703428 C -72.056851 -220.539803 -105.538251 -231.450176 -157.944771 -231.450176 C -256.93139 -231.450176 -294.054791 -167.402539 -294.054791 -94.617225 C -294.054791 -53.132801 -286.04786 -7.279539 -264.938321 36.393212 C -224.907571 119.365968 -149.937839 171.045651 -61.142571 171.045651 C 25.472187 171.045651 65.510752 116.454712 65.510752 29.843863 C 65.510752 4.369394 61.864843 -24.016331 56.042331 -50.948382 Z M 56.042331 -50.948382 " transform="matrix(0.999622, 0, 0, -0.999622, 1833.248375, 726.227118)"/>
@@ -403,6 +410,12 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
  addEventListener("pointerdown",()=>c.classList.add("down"));addEventListener("pointerup",()=>c.classList.remove("down"));
  const loop=()=>{x+=(tx-x)*(reduce?1:.28);y+=(ty-y)*(reduce?1:.28);c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)};loop()}}
 
+/* home: guies com a la coberta del llibre — retícula fina al voltant del logo */
+{const G=$("#guides"),lg=document.querySelector(".intro-logo");if(G&&lg){const [v1,v2,h1,h2]=G.children;
+ const set=()=>{if($("#v-inici").hidden)return;const r=lg.getBoundingClientRect(),p=r.width*.04;
+  v1.style.left=Math.round(r.left-p)+"px";v2.style.left=Math.round(r.right+p)+"px";h1.style.top=Math.round(r.top-p)+"px";h2.style.top=Math.round(r.bottom+p*.5)+"px"};
+ set();addEventListener("resize",set);addEventListener("hashchange",()=>setTimeout(set,50));addEventListener("load",set)}}
+
 /* home: foto convertida en líquid — deformació fbm + desenfocament, el ratolí remou */
 {const cv=$("#fluid"),box=$("#intro"),gl=cv&&(cv.getContext("webgl",{premultipliedAlpha:false,antialias:false})||cv.getContext("experimental-webgl"));
  if(gl){
@@ -421,7 +434,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    st=st*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
    float l=(texture2D(T,st+vec2(sh,0)).r+texture2D(T,st).r+texture2D(T,st-vec2(sh,0)).r)/3.;vec3 col=vec3(l);
-   float g=hs(uv*R+t)*.04-.02;
+   vec3 p3=fract(vec3(floor(uv*R).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
    gl_FragColor=vec4(col+g,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
