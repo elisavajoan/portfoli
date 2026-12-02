@@ -444,7 +444,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
   float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<3;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
   vec2 cov(vec2 uv,vec2 S,float ar){float ia=S.x/S.y;vec2 c=uv-.5;if(ar>ia)c.y*=ia/ar;else c.x*=ar/ia;return c;}
   float smp(sampler2D X,vec2 st,float sh){return (texture2D(X,st+vec2(sh,0)).r+texture2D(X,st).r+texture2D(X,st-vec2(sh,0)).r)/3.;}
-  void main(){vec2 uv=v;float ar=R.x/R.y;vec2 c=cov(uv,I,ar),c2=cov(uv,I2,ar),c3;float s3=min(.66,ar*.8/(I3.x/I3.y));c3=(uv-vec2(.5,.52))*vec2(ar,1.)/vec2(I3.x/I3.y*s3,s3);
+  void main(){vec2 uv=v;float ar=R.x/R.y;vec2 c=cov(uv,I,ar),c2=cov(uv,I2,ar),c3;float s3=1.;c3=(uv-vec2(.5,.5))*vec2(ar,1.)/vec2(I3.x/I3.y*s3,s3);
    vec2 q=(uv-.5)*vec2(ar,1.)*1.2;
    vec2 w1=vec2(fb(q+t*.06),fb(q+vec2(5.2,1.3)-t*.05));
    vec2 w2=vec2(fb(q+3.*w1+vec2(1.7,9.2)+t*.08),fb(q+3.*w1+vec2(8.3,2.8)-t*.07));
@@ -455,27 +455,26 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec2 st=(c+off)*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    vec2 st2=(c2+off*1.3)*(1.-a*.25)+.5;st2=abs(mod(st2+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
-   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=smoothstep(0.,.05,st3.x)*smoothstep(1.,.95,st3.x)*smoothstep(0.,.05,st3.y)*smoothstep(1.,.95,st3.y);st3=clamp(st3,0.,1.);
+   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=smoothstep(0.,.08,st3.x)*smoothstep(1.,.92,st3.x)*step(0.,st3.y)*step(st3.y,1.);st3=clamp(st3,0.,1.);
    /* quarta foto: entra per la dreta i s'hi queda, flotant */
-   float sx=(ar<1.?.7:.78)+.55*(1.-smoothstep(1.2,4.2,t))+.015*sin(t*.3);
-   float s4=min(.5,ar*.55/(I4.x/I4.y));vec2 c4=(uv-vec2(sx,.5+.02*cos(t*.25)))*vec2(ar,1.)/vec2(I4.x/I4.y*s4,s4);
-   vec2 st4=(c4+off*.7)+.5;float m4=smoothstep(0.,.06,st4.x)*smoothstep(1.,.94,st4.x)*smoothstep(0.,.06,st4.y)*smoothstep(1.,.94,st4.y);st4=clamp(st4,0.,1.);
+   float r4=I4.x/I4.y,w4=r4/ar,x0=ar<1.?.62-.35*w4:1.-w4;x0+=.6*(1.-smoothstep(1.2,4.2,t))+.01*sin(t*.3);
+   vec2 st4=vec2((uv.x-x0)/w4,uv.y)+off*.35;float m4=smoothstep(0.,.3,st4.x)*step(st4.x,1.)*(ar<1.?smoothstep(1.,.85,st4.x):1.);st4=clamp(st4,0.,1.);
    float lA=smp(T,st,sh),lB=smp(T2,st2,sh),lC=smp(T3,st3,sh),lD=smp(T4,st4,sh);
    /* aura que es passeja: dins seu les dues fotos se sumen en mode trama */
    vec2 bc=vec2(.5+.3*sin(t*.21)+.1*sin(t*.57),.5+.26*cos(t*.17)+.08*sin(t*.43));
    float au=1.-smoothstep(.05,.62,length((uv-bc)*vec2(ar,1.))+(fb(q*1.6+w1*2.+t*.12)-.5)*.45);
    vec3 p3=fract(vec3(floor(gl_FragCoord.xy).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
-   /* cada foto amb el seu mapa de degradat: passadís negre-taronja, caputxa negre-blanc, retrat negre-vermell */
+   /* cada foto amb el seu mapa de degradat: passadís negre-taronja, caputxa i retrat negre-blanc, cotxe negre-taronja */
    vec3 K0=vec3(.055,.047,.043),OR=vec3(.945,.408,.165),WH=vec3(.96,.955,.95),RD=vec3(.86,.09,.07);
    vec3 cA=mix(K0,OR,smoothstep(0.,1.,clamp(lA+g,0.,1.)));
    vec3 cB=mix(K0,WH,smoothstep(0.,1.,clamp(lB+g,0.,1.)));
-   vec3 cC=mix(K0,RD,smoothstep(0.,1.,clamp(lC+g,0.,1.)));
-   vec3 cD=mix(K0,WH,smoothstep(0.,1.,clamp(lD+g,0.,1.)));
+   vec3 cC=mix(K0,WH,smoothstep(0.,1.,clamp(lC+g,0.,1.)));
+   vec3 cD=mix(K0,OR,smoothstep(0.,1.,clamp(lD+g,0.,1.)));
    vec2 bc2=vec2(.5+.34*cos(t*.15+2.)+.08*sin(t*.5),.5+.28*sin(t*.12+1.)+.07*cos(t*.37));
    float au2=1.-smoothstep(.05,.55,length((uv-bc2)*vec2(ar,1.))+(fb(q*1.4-w2*2.+t*.1)-.5)*.45);
    vec3 o=mix(cA,1.-(1.-cA)*(1.-cB),.22+.78*au)+au*.04;
    o=mix(o,min(o,cC*1.15),au2*.9*m3);
-   o=mix(o,1.-(1.-o)*(1.-cD),m4*.85);
+   o=mix(o,mix(cD,1.-(1.-o)*(1.-cD),.25),m4*.92);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
    gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
