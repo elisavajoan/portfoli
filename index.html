@@ -468,7 +468,11 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec3 cC=mix(K0,WH,smoothstep(0.,1.,clamp(lC+g,0.,1.)));
    vec2 bc2=vec2(.5+.34*cos(t*.15+2.)+.08*sin(t*.5),.5+.28*sin(t*.12+1.)+.07*cos(t*.37));
    float au2=1.-smoothstep(.05,.55,length((uv-bc2)*vec2(ar,1.))+(fb(q*1.4-w2*2.+t*.1)-.5)*.45);
-   vec3 o=mix(cA,1.-(1.-cA)*(1.-cB),.22+.78*au)+au*.04;
+   /* taronja i blau es reparteixen la pantalla i es troben al mig amb una frontera líquida */
+   float fr=uv.x+(fb(q*1.1+w2*1.5+t*.07)-.5)*.5+.05*sin(t*.2);
+   float wb=clamp(smoothstep(.3,.7,fr)+au*.6,0.,1.);
+   vec3 mid=1.-(1.-cA)*(1.-cB);
+   vec3 o=mix(mix(cA,mid,smoothstep(0.,.5,wb)),mix(mid,cB,.85),smoothstep(.5,1.,wb));
    o=mix(o,min(o,cC*1.15),au2*.9*m3);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
    gl_FragColor=vec4(o,1.);}`;
