@@ -409,13 +409,13 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
   float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<5;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
   void main(){vec2 uv=v;float ar=R.x/R.y,ia=I.x/I.y;vec2 c=uv-.5;
    if(ar>ia)c.y*=ia/ar;else c.x*=ar/ia;
-   vec2 q=c*vec2(ar,1.)*1.6;
+   vec2 q=c*vec2(ar,1.)*1.2;
    vec2 w1=vec2(fb(q+t*.06),fb(q+vec2(5.2,1.3)-t*.05));
    vec2 w2=vec2(fb(q+3.*w1+vec2(1.7,9.2)+t*.08),fb(q+3.*w1+vec2(8.3,2.8)-t*.07));
    vec2 m=(uv-M)*vec2(ar,1.);float d=exp(-dot(m,m)*9.)*h;
-   vec2 st=c+(w2-.5)*(.28+a*.9)+normalize(m+1e-4)*d*-.12+vec2(sin(t*.4),cos(t*.33))*.02;
+   vec2 st=c+(w2-.5)*(.06+a*.9)+normalize(m+1e-4)*d*-.12+vec2(sin(t*.4),cos(t*.33))*.02;
    st=st*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
-   float sh=.006+a*.02+d*.02;
+   float sh=.002+a*.02+d*.02;
    float l=(texture2D(T,st+vec2(sh,0)).r+texture2D(T,st).r+texture2D(T,st-vec2(sh,0)).r)/3.;vec3 col=vec3(l);
    float g=hs(uv*R+t)*.04-.02;
    gl_FragColor=vec4(col+g,1.);}`;
@@ -430,8 +430,8 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    let mx=.5,my=.5,tx=.5,ty=.5,heat=0,t0=0,ready=false;
    const fit=()=>{const r={width:innerWidth,height:cv.getBoundingClientRect().height||innerHeight},d=Math.min(1.5,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)};
-   const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=256;c.height=Math.round(256*img.height/img.width);
-     x.filter="blur(5px) grayscale(1) contrast(1.15)";x.drawImage(img,-12,-12,c.width+24,c.height+24);
+   const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
+     x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
      ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw)};
    img.src=A+"fotos/home-bn.webp";
