@@ -197,16 +197,14 @@ body.on-home .sb{display:none}
 /* espai interior entre les guies i el contingut de l'arxiu */
 #v-arxiu{--in:clamp(14px,2vw,28px)}
 #v-arxiu .arxiu-head{padding:calc(var(--in) + 18px) calc(var(--gut) + var(--in)) calc(var(--in) + 6px)}
-#v-arxiu .grid{padding-left:calc(var(--gut) + var(--in));padding-right:calc(var(--gut) + var(--in))}
-.pguides{position:fixed;inset:0;z-index:30;pointer-events:none;mix-blend-mode:difference}
+#v-arxiu .grid{gap:calc(var(--in)*2);padding-left:calc(var(--gut) + var(--in));padding-right:calc(var(--gut) + var(--in))}
+.pguides{position:absolute;left:0;top:0;width:100%;height:0;z-index:30;pointer-events:none;mix-blend-mode:difference;overflow:hidden}
 body.on-home .pguides{display:none}
-.pguides i{position:absolute;background:#fff;opacity:.55}
-.pguides .gv{top:0;bottom:0;width:1px;transform-origin:top}
-.pguides .gv:nth-child(1){left:calc(var(--gut) - 1px)}.pguides .gv:nth-child(2){right:calc(var(--gut) - 1px);transform-origin:bottom}
-.pguides .gh{left:0;right:0;height:1px;transform-origin:left}
-.pguides .gh:nth-child(3){top:calc(env(safe-area-inset-top,0px) + 74px)}.pguides .gh:nth-child(4){bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 58px);transform-origin:right}
-.pguides.run .gv{animation:pgv .9s cubic-bezier(.7,0,.2,1) both}.pguides.run .gv:nth-child(2){animation-delay:.08s}
-.pguides.run .gh{animation:pgh .9s cubic-bezier(.7,0,.2,1) .18s both}.pguides.run .gh:nth-child(4){animation-delay:.26s}
+.pguides i{position:absolute;background:#fff;opacity:.55;display:block}
+.pguides .gv{width:1px;transform-origin:top}.pguides .gh{height:1px;transform-origin:left}
+.pguides .gv.r{transform-origin:bottom}.pguides .gh.r{transform-origin:right}
+.pguides.run .gv{animation:pgv .9s cubic-bezier(.7,0,.2,1) both}
+.pguides.run .gh{animation:pgh .9s cubic-bezier(.7,0,.2,1) both}
 @keyframes pgv{from{transform:scaleY(0)}to{transform:none}}
 @keyframes pgh{from{transform:scaleX(0)}to{transform:none}}
 .view.enter>*{animation:pcont .7s cubic-bezier(.2,.7,.2,1) .95s both}
@@ -379,7 +377,7 @@ const F={todo:"Tot",editorial:"Editorial",packaging:"Packaging",fotografia:"Foto
 $("#filters").innerHTML=Object.entries(F).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
 function filter(f){grid.querySelectorAll(".card").forEach(c=>c.hidden=!(f==="todo"||c.dataset.tag===f));
   document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)filter(b.dataset.f)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filter(b.dataset.f);requestAnimationFrame(()=>layoutGuides(true))}});
 /* navegació entre apartats: cada un recorda on t'havies quedat */
 const VIEWS=["inici","arxiu","sobre","contacte"],pos={};let cur=null;
 function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"inici";if(v===cur)return;
@@ -388,9 +386,30 @@ function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice
   document.querySelectorAll(".view").forEach(el=>{const on=el.dataset.view===v;el.hidden=!on;el.querySelectorAll("video").forEach(x=>on?(x.closest(".art,.tile")&&!x.closest(".on")?0:x.play().catch(()=>{})):x.pause())});
   document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   scrollTo({top:pos[v]||0,behavior:"instant"});
-  if(v!=="inici"){const pg=$("#pguides"),el=document.querySelector(`.view[data-view="${v}"]`);pg.classList.remove("run");el.classList.remove("enter");void pg.offsetWidth;pg.classList.add("run");el.classList.add("enter");
+  if(v!=="inici"){const pg=$("#pguides"),el=document.querySelector(`.view[data-view="${v}"]`);el.classList.remove("enter");layoutGuides(true);el.classList.add("enter");
     clearTimeout(el._et);el._et=setTimeout(()=>el.classList.remove("enter"),1800)}
   if(from&&v!=="inici"&&!reduce)flyLogo(big,from)}
+/* estructura de línies: marges, capçalera i retícula entre projectes; es mou amb el scroll */
+function layoutGuides(anim){const pg=$("#pguides");if(!pg||cur==="inici"||!cur)return;
+  const el=document.querySelector(`.view[data-view="${cur}"]`),W=document.documentElement.clientWidth,Y=scrollY;
+  const H=Math.max(document.documentElement.scrollHeight,innerHeight),L=[];
+  const gut=parseFloat(getComputedStyle(document.querySelector(".arxiu-head")).paddingLeft)||24;
+  const g0=Math.max(24,parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gut"))||24);
+  const head=74,end=el.getBoundingClientRect().bottom+Y;
+  const vL=(x,y1,y2,r)=>L.push(`<i class="gv${r?" r":""}" style="left:${Math.round(x)}px;top:${Math.round(y1)}px;height:${Math.round(y2-y1)}px"></i>`);
+  const hL=(y,x1,x2,r)=>L.push(`<i class="gh${r?" r":""}" style="top:${Math.round(y)}px;left:${Math.round(x1)}px;width:${Math.round(x2-x1)}px"></i>`);
+  const lx=Math.min(g0,gut)-1,rx=W-Math.min(g0,gut);
+  vL(lx,0,H);vL(rx,0,H,1);hL(head,0,W);hL(end,0,W,1);
+  if(cur==="arxiu"){let ty=0;try{ty=new DOMMatrix(getComputedStyle($("#v-arxiu .grid")).transform).m42||0}catch(e){}
+    const cs=[...document.querySelectorAll("#v-arxiu .grid .card:not([hidden])")].map(c=>{const r=c.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top+Y-ty,b:r.bottom+Y-ty}});
+    if(cs.length){const xs=[...new Set(cs.map(c=>Math.round(c.l)))].sort((a,b)=>a-b),ys=[...new Set(cs.map(c=>Math.round(c.t)))].sort((a,b)=>a-b);
+      const g=xs.length>1?(xs[1]-Math.round(cs.find(c=>Math.round(c.l)===xs[0]).r))/2:12,top=ys[0]-g,bot=Math.max(...cs.map(c=>c.b))+g;
+      
+      ys.forEach((y,i)=>{if(i)hL(y-g,0,W,i%2)});hL(top,0,W);hL(bot,0,W,1);
+      xs.forEach((x,i)=>{if(i)vL(x-g,top,bot,i%2)});xs.length&&(vL(xs[0]-g,top,bot),vL(Math.max(...cs.map(c=>c.r))+g,top,bot,1))}}
+  pg.style.height=H+"px";pg.classList.remove("run");pg.innerHTML=L.join("");
+  if(anim&&!reduce){[...pg.children].forEach((n,i)=>n.style.animationDelay=Math.min(i*.035,.5)+"s");void pg.offsetWidth;pg.classList.add("run")}}
+addEventListener("resize",()=>layoutGuides(false));addEventListener("load",()=>layoutGuides(false));
 /* el logo gran vola i s'encongeix fins al header */
 function flyLogo(big,r){const hd=document.querySelector(".logo svg"),to=hd.getBoundingClientRect(),c=big.cloneNode(true);
   c.classList.add("fly");Object.assign(c.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
