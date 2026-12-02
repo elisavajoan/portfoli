@@ -110,6 +110,14 @@ a{color:inherit}
 .nav .star,.nav .links{background:rgba(25,25,25,.42)!important;color:#fff!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.2)}.nav .links a{color:#fff!important}
 .nav .links a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
+/* scrollbar propi */
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+.sb{position:fixed;top:calc(clamp(34px,3.6vw,50px) + 28px);bottom:24px;right:6px;width:14px;z-index:55;opacity:0;transition:opacity .3s;touch-action:none}
+.sb.show{opacity:1}.sb.off{display:none}
+.sb::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.18);transform:translateX(-50%)}
+.sb-thumb{position:absolute;left:50%;width:4px;transform:translateX(-50%);border-radius:4px;background:#fff;mix-blend-mode:difference;transition:width .2s;cursor:grab}
+.sb:hover .sb-thumb,.sb.drag .sb-thumb{width:8px}.sb.drag .sb-thumb{cursor:grabbing}
+@media (hover:none){.sb{width:8px;right:3px}.sb-thumb{width:3px}}
 </style>
 </head>
 <body>
@@ -165,6 +173,7 @@ a{color:inherit}
   </div>
 </main>
 
+<div class="sb" aria-hidden="true"><div class="sb-thumb"></div></div>
 <nav class="nav mono-up" aria-label="Menú">
   <a class="star" href="#inici" aria-label="Inici">✳</a>
   <div class="links"><a href="#arxiu">Arxiu</a><a href="#sobre">Sobre mi</a><a href="#contacte">Contacte</a></div>
@@ -266,6 +275,23 @@ function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t
 function closeViewer(){$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
 $("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render()};
 addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")$("#vnext").click();if(e.key==="ArrowLeft")$("#vprev").click()});
+
+/* scrollbar propi */
+{const sb=$(".sb"),th=$(".sb-thumb");let t,drag=null;
+ const upd=()=>{const H=document.documentElement.scrollHeight,h=innerHeight,tr=sb.clientHeight;
+  sb.classList.toggle("off",H<=h+2);if(H<=h+2)return;
+  const th_h=Math.max(36,tr*h/H),top=(tr-th_h)*scrollY/(H-h);th.style.height=th_h+"px";th.style.top=top+"px"};
+ const wake=()=>{sb.classList.add("show");clearTimeout(t);t=setTimeout(()=>{if(!drag&&!sb.matches(":hover"))sb.classList.remove("show")},1200)};
+ addEventListener("scroll",()=>{upd();wake()},{passive:true});addEventListener("resize",upd);addEventListener("hashchange",()=>requestAnimationFrame(upd));
+ new ResizeObserver(upd).observe(document.body);
+ sb.addEventListener("pointerenter",()=>sb.classList.add("show"));sb.addEventListener("pointerleave",wake);
+ const toY=y=>{const H=document.documentElement.scrollHeight,h=innerHeight,r=sb.getBoundingClientRect(),th_h=th.offsetHeight;
+  scrollTo({top:Math.min(1,Math.max(0,(y-r.top-drag)/(r.height-th_h)))*(H-h),behavior:"instant"})};
+ sb.addEventListener("pointerdown",e=>{e.preventDefault();sb.setPointerCapture(e.pointerId);const tr=th.getBoundingClientRect();
+  drag=e.target===th?e.clientY-tr.top:th.offsetHeight/2;sb.classList.add("drag","show");toY(e.clientY)});
+ sb.addEventListener("pointermove",e=>{if(drag!==null)toY(e.clientY)});
+ const end=()=>{drag=null;sb.classList.remove("drag");wake()};sb.addEventListener("pointerup",end);sb.addEventListener("pointercancel",end);
+ upd()}
 </script>
 </body>
 </html>
