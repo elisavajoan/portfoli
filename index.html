@@ -101,11 +101,20 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .art>*{transition:none}}
 /* tipografia: Helvetica regular a tota la web, interlletratge -8 */
 *{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:400!important;font-stretch:normal!important;letter-spacing:-.08em!important}
+/* 4 apartats, cadascun amb el seu scroll */
+.view[hidden]{display:none}
+.view{animation:vin .45s ease both;min-height:100svh}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view:not(#v-inici){padding-top:calc(clamp(34px,3.6vw,50px) + 40px);padding-bottom:120px}
+.view .big.sub{padding-top:72px}
+.nav .star,.nav .links{box-shadow:0 0 0 1px #000,0 8px 24px rgba(0,0,0,.5)}
+.nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
 </style>
 </head>
 <body>
 
-<div class="logo"><a href="#top" aria-label="Joan Nolla, inici"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="83 409 2200 866" role="img" aria-label="gràcies">
+<div class="logo"><a href="#inici" aria-label="Joan Nolla, inici"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="83 409 2200 866" role="img" aria-label="gràcies">
 <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 1833.25 726.226562 C 1835.429688 715.3125 1836.160156 705.855469 1836.160156 694.210938 C 1836.160156 641.101562 1807.054688 612.726562 1751.035156 612.726562 C 1697.921875 612.726562 1637.53125 661.472656 1621.527344 726.226562 Z M 1889.269531 777.15625 L 1611.339844 777.15625 C 1607.695312 791.703125 1606.246094 805.527344 1606.246094 819.355469 C 1606.246094 872.464844 1635.347656 902.300781 1695.007812 902.300781 C 1746.667969 902.300781 1797.601562 865.191406 1809.238281 827.359375 L 1873.261719 827.359375 C 1859.441406 865.191406 1825.976562 903.023438 1793.957031 924.855469 C 1761.21875 946.683594 1727.75 957.589844 1675.363281 957.589844 C 1576.414062 957.589844 1539.304688 893.566406 1539.304688 820.808594 C 1539.304688 779.339844 1547.308594 733.503906 1568.410156 689.847656 C 1608.425781 606.90625 1683.367188 555.246094 1772.128906 555.246094 C 1858.710938 555.246094 1898.734375 609.816406 1898.734375 696.394531 C 1898.734375 721.859375 1895.089844 750.234375 1889.269531 777.15625 "/>
 <path fill="none" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg,#000)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00162554 0.000555569 C 2.182137 10.918743 2.912882 20.379349 2.912882 32.028282 C 2.912882 85.157731 -26.203588 113.543456 -82.244293 113.543456 C -135.37765 113.543456 -195.791102 64.778937 -211.801057 0.000555569 Z M 56.042331 -50.948382 L -221.992408 -50.948382 C -225.638316 -65.500756 -227.088083 -79.3302 -227.088083 -93.163551 C -227.088083 -146.293 -197.975521 -176.140215 -138.292814 -176.140215 C -86.613132 -176.140215 -35.660286 -139.016814 -24.019169 -101.170483 L 40.028468 -101.170483 C 26.202932 -139.016814 -7.274561 -176.863145 -39.306195 -198.703428 C -72.056851 -220.539803 -105.538251 -231.450176 -157.944771 -231.450176 C -256.93139 -231.450176 -294.054791 -167.402539 -294.054791 -94.617225 C -294.054791 -53.132801 -286.04786 -7.279539 -264.938321 36.393212 C -224.907571 119.365968 -149.937839 171.045651 -61.142571 171.045651 C 25.472187 171.045651 65.510752 116.454712 65.510752 29.843863 C 65.510752 4.369394 61.864843 -24.016331 56.042331 -50.948382 Z M 56.042331 -50.948382 " transform="matrix(0.999622, 0, 0, -0.999622, 1833.248375, 726.227118)"/>
 <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg,#000)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.000659755 0.000696321 L -16.018431 -72.784617 L -80.066067 -72.784617 L -64.056112 0.000696321 Z M -30.570804 -141.931837 L -111.359141 -522.599103 L -175.414593 -522.599103 L -94.626256 -141.931837 Z M -30.570804 -141.931837 " transform="matrix(0.999622, 0, 0, -0.999622, 1622.082691, 424.281946)"/>
@@ -121,38 +130,43 @@ a{color:inherit}
 </svg></a></div>
 
 <main id="top">
-  <section class="hero" aria-label="Projectes destacats">
-    <button class="card" id="cardA"><span class="art"></span><span class="name mono-up"></span></button>
-  </section>
+  <div class="view" id="v-inici" data-view="inici">
+    <section class="hero" aria-label="Projectes destacats">
+      <button class="card" id="cardA"><span class="art"></span><span class="name mono-up"></span></button>
+    </section>
+    <div class="band"><video src="assets/macba.mp4" poster="assets/macba-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+  </div>
 
-  <section class="intro" id="sobre">
-    <p>Dissenyador gràfic a Barcelona. M'interessa el que passa quan una imatge es mou, s'imprimeix o es converteix en marca.</p>
-    <div class="stamp mono-up"><b>12</b>projectes</div>
-  </section>
-
-  <div class="band"><video src="assets/macba.mp4" poster="assets/macba-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-
-  <div class="white">
-    <h1 class="disp big">Què faig</h1>
-    <div id="disciplines"></div>
-
-    <div class="arxiu-head" id="arxiu">
-      <h2 class="disp big">Arxiu</h2>
+  <div class="view white" id="v-arxiu" data-view="arxiu" hidden>
+    <div class="arxiu-head">
+      <h1 class="disp big">Arxiu</h1>
       <div class="filters mono-up" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 
-  <section class="contact" id="contacte">
-    <h2 class="disp big">Contacte</h2>
-    <a href="mailto:tu-correo@dominio.com">tu-correo@dominio.com</a>
-    <a href="https://instagram.com/tu_usuario" target="_blank" rel="noopener">Instagram</a>
-    <div class="foot mono-up"><span>Joan Nolla · Disseny gràfic</span><span>Barcelona · 2026</span></div>
-  </section>
+  <div class="view white" id="v-sobre" data-view="sobre" hidden>
+    <h1 class="disp big">Sobre mi</h1>
+    <section class="intro">
+      <p>Dissenyador gràfic a Barcelona. M'interessa el que passa quan una imatge es mou, s'imprimeix o es converteix en marca.</p>
+      <div class="stamp mono-up"><b>12</b>projectes</div>
+    </section>
+    <h2 class="disp big sub">Què faig</h2>
+    <div id="disciplines"></div>
+  </div>
+
+  <div class="view" id="v-contacte" data-view="contacte" hidden>
+    <section class="contact">
+      <h1 class="disp big">Contacte</h1>
+      <a href="mailto:tu-correo@dominio.com">tu-correo@dominio.com</a>
+      <a href="https://instagram.com/tu_usuario" target="_blank" rel="noopener">Instagram</a>
+      <div class="foot mono-up"><span>Joan Nolla · Disseny gràfic</span><span>Barcelona · 2026</span></div>
+    </section>
+  </div>
 </main>
 
 <nav class="nav mono-up" aria-label="Menú">
-  <a class="star" href="#top" aria-label="Inici">✳</a>
+  <a class="star" href="#inici" aria-label="Inici">✳</a>
   <div class="links"><a href="#arxiu">Arxiu</a><a href="#sobre">Sobre mi</a><a href="#contacte">Contacte</a></div>
 </nav>
 
@@ -229,6 +243,15 @@ $("#filters").innerHTML=Object.entries(F).map(([k,v])=>`<button data-f="${k}">${
 function filter(f){grid.querySelectorAll(".card").forEach(c=>c.hidden=!(f==="todo"||c.dataset.tag===f));
   document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)filter(b.dataset.f)});
+/* navegació entre apartats: cada un recorda on t'havies quedat */
+const VIEWS=["inici","arxiu","sobre","contacte"],pos={};let cur=null;
+function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"inici";if(v===cur)return;
+  cur=v;
+  document.querySelectorAll(".view").forEach(el=>{const on=el.dataset.view===v;el.hidden=!on;el.querySelectorAll("video").forEach(x=>on?(x.closest(".art,.tile")&&!x.closest(".on")?0:x.play().catch(()=>{})):x.pause())});
+  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  scrollTo({top:pos[v]||0,behavior:"instant"})}
+let switching=false;addEventListener("scroll",()=>{if(cur&&!switching)pos[cur]=scrollY},{passive:true});
+addEventListener("hashchange",()=>{switching=true;go();requestAnimationFrame(()=>requestAnimationFrame(()=>switching=false))});go();
 filter("todo");
 
 /* vídeos de la pàgina: només es reprodueixen quan es veuen */
