@@ -113,12 +113,12 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
 /* scrollbar propi */
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-.sb{position:fixed;top:calc(clamp(34px,3.6vw,50px) + 28px);bottom:24px;right:6px;width:14px;z-index:55;opacity:0;transition:opacity .3s;touch-action:none}
+.sb{position:fixed;top:50%;height:min(34vh,300px);transform:translateY(-50%);right:calc(var(--gut) + 18px);width:14px;mix-blend-mode:difference;z-index:55;opacity:0;transition:opacity .3s;touch-action:none}
 .sb.show{opacity:1}.sb.off{display:none}
-.sb::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.18);transform:translateX(-50%)}
-.sb-thumb{position:absolute;left:50%;width:4px;transform:translateX(-50%);border-radius:4px;background:#fff;mix-blend-mode:difference;transition:width .2s;cursor:grab}
+.sb::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.3);transform:translateX(-50%)}
+.sb-thumb{position:absolute;left:50%;width:4px;transform:translateX(-50%);border-radius:4px;background:#fff;transition:width .2s;cursor:grab}
 .sb:hover .sb-thumb,.sb.drag .sb-thumb{width:8px}.sb.drag .sb-thumb{cursor:grabbing}
-@media (hover:none){.sb{width:8px;right:3px}.sb-thumb{width:3px}}
+@media (hover:none){.sb{width:8px;right:calc(var(--gut) + 10px)}.sb-thumb{width:3px}}
 </style>
 </head>
 <body>
@@ -281,7 +281,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 {const sb=$(".sb"),th=$(".sb-thumb");let t,drag=null;
  const upd=()=>{const H=document.documentElement.scrollHeight,h=innerHeight,tr=sb.clientHeight;
   sb.classList.toggle("off",H<=h+2);if(H<=h+2)return;
-  const th_h=Math.max(36,tr*h/H),top=(tr-th_h)*scrollY/(H-h);th.style.height=th_h+"px";th.style.top=top+"px"};
+  const th_h=Math.max(24,tr*h/H),top=(tr-th_h)*scrollY/(H-h);th.style.height=th_h+"px";th.style.top=top+"px"};
  const wake=()=>{sb.classList.add("show");clearTimeout(t);t=setTimeout(()=>{if(!drag&&!sb.matches(":hover"))sb.classList.remove("show")},1200)};
  addEventListener("scroll",()=>{upd();wake()},{passive:true});addEventListener("resize",upd);addEventListener("hashchange",()=>requestAnimationFrame(upd));
  new ResizeObserver(upd).observe(document.body);
