@@ -457,7 +457,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float sh=.002+a*.02+d*.02;
    vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=smoothstep(0.,.08,st3.x)*smoothstep(1.,.92,st3.x)*step(0.,st3.y)*step(st3.y,1.);st3=clamp(st3,0.,1.);
    /* quarta foto: entra per la dreta i s'hi queda, flotant */
-   float r4=I4.x/I4.y,w4=r4/ar,x0=ar<1.?.62-.35*w4:1.-w4;x0+=.6*(1.-smoothstep(1.2,4.2,t))+.01*sin(t*.3);
+   float r4=I4.x/I4.y,w4=r4/ar,x0=ar<1.?.62-.35*w4:1.-w4;x0+=.01*sin(t*.3);
    vec2 st4=vec2((uv.x-x0)/w4,uv.y)+off*.35;float m4=smoothstep(0.,.3,st4.x)*step(st4.x,1.)*(ar<1.?smoothstep(1.,.85,st4.x):1.);st4=clamp(st4,0.,1.);
    float lA=smp(T,st,sh),lB=smp(T2,st2,sh),lC=smp(T3,st3,sh),lD=smp(T4,st4,sh);
    /* aura que es passeja: dins seu les dues fotos se sumen en mode trama */
@@ -474,7 +474,9 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float au2=1.-smoothstep(.05,.55,length((uv-bc2)*vec2(ar,1.))+(fb(q*1.4-w2*2.+t*.1)-.5)*.45);
    vec3 o=mix(cA,1.-(1.-cA)*(1.-cB),.22+.78*au)+au*.04;
    o=mix(o,min(o,cC*1.15),au2*.9*m3);
-   o=mix(o,mix(cD,1.-(1.-o)*(1.-cD),.25),m4*.92);
+   vec2 bc3=vec2((ar<1.?.55:.7)+.2*sin(t*.13+4.)+.06*cos(t*.41),.5+.3*cos(t*.11+3.)+.06*sin(t*.53));
+   float au3=1.-smoothstep(.05,.6,length((uv-bc3)*vec2(ar,1.))+(fb(q*1.5+w1*1.5-t*.11)-.5)*.45);
+   o=mix(o,mix(cD,1.-(1.-o)*(1.-cD),.25),m4*au3*.95);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
    gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
