@@ -1,158 +1,212 @@
 <!doctype html>
-<html lang="es">
+<html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Joan</title>
+<title>Joan Nolla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#ebebeb;--fg:#111;--dim:#8c8c8c;--pill:#d4d4d4;--on:#f6f6f6;--col:min(420px,calc(100vw - 32px));color-scheme:light}
+:root{--ink:#000;--paper:#fff;--accent:#fff163;--pill:#a6a6a6;--chip:#e6e6e6;--gut:max(24px,env(safe-area-inset-left,0px));--r:18px;
+  --display:"Archivo","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:600 12px/1.25 "Archivo",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:500 15px/1.45 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{all:unset;cursor:pointer}
-:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono-up{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.disp{font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
 
-/* cabecera */
-.head{position:fixed;left:50%;top:max(20px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:100;
-  width:var(--col);display:flex;padding:3px;gap:2px;background:var(--pill);border-radius:8px}
-.head button{flex:1;text-align:center;padding:7px 4px;border-radius:6px;text-transform:lowercase;letter-spacing:-.03em;white-space:nowrap;transition:background .2s}
-.head button:hover{background:rgba(255,255,255,.45)}
-.head button[aria-pressed=true]{background:var(--on)}
-@media (max-width:400px){.head button{font-size:10.5px;padding:7px 2px}}
+/* logo */
+.logo{position:fixed;top:0;left:0;right:0;z-index:40;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 12px;
+  font-family:var(--display);font-stretch:125%;font-weight:600;font-size:26px;letter-spacing:.02em;text-transform:uppercase;color:var(--paper);mix-blend-mode:difference;pointer-events:none}
+.logo a{text-decoration:none;pointer-events:auto}
 
-/* rueda 3D (de la web anterior) */
-.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;perspective:4500px;overflow:hidden;touch-action:none;transition:opacity .3s}
-.stage.off{opacity:0;pointer-events:none}
-.wheel{position:relative;width:var(--cw);height:var(--cw);transform-style:preserve-3d;
-  transform:rotateX(-12deg) rotateZ(18deg) rotateY(calc(var(--a,0) * 1deg));will-change:transform}
-.card{position:absolute;inset:0;overflow:hidden;transform-style:preserve-3d;cursor:pointer;
-  transform:rotateY(calc(var(--i) * var(--step) * 1deg)) translateZ(var(--r));transition:transform .4s ease-out}
-.card img,.card video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.label{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:1em;transition:opacity .2s}
+/* hero: dos tarjetas que van cambiando de proyecto */
+.hero{height:100svh;min-height:560px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:62px var(--gut) 112px}
+.card{position:relative;border-radius:var(--r);background:var(--accent);color:var(--ink);overflow:hidden;cursor:pointer;display:block;text-align:center}
+.card .art{position:absolute;inset:9% 10% 15%;display:grid;place-items:center}
+.card .art>*{grid-area:1/1;max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
+.card .art>.on{opacity:1}
+.card .name{position:absolute;left:0;right:0;bottom:22px}
+.card .swap{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:auto;min-height:0;padding-bottom:24px}.card{aspect-ratio:1/1}}
 
-/* info */
-.info{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:0 16px}
-.info.on{display:grid}
-.info div{display:grid;gap:14px;justify-items:center}
-.info p{font-weight:400;font-size:15px;max-width:30ch;line-height:1.35}
-.info a{color:var(--fg);text-decoration:none}
-.info a:hover{opacity:.5}
+/* declaración */
+.intro{padding:72px var(--gut) 96px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
+.intro p{font-family:var(--display);font-stretch:62%;font-weight:500;font-size:clamp(34px,4.6vw,68px);line-height:1;color:#d9d9d9;max-width:22ch}
+.stamp{border:2px solid #d9d9d9;border-radius:8px;padding:6px 10px;text-align:center;color:#d9d9d9}
+.stamp b{display:block;font-family:var(--display);font-stretch:62%;font-weight:800;font-size:54px;line-height:.9}
+@media (max-width:760px){.intro{grid-template-columns:1fr}.stamp{justify-self:start}}
 
-/* visor de proyecto */
-.modal{position:fixed;inset:0;z-index:90;background:rgba(235,235,235,.6);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:80px 16px 24px;opacity:0;pointer-events:none;transition:opacity .3s}
-.modal.on{opacity:1;pointer-events:auto}
-.media{display:flex;justify-content:center;align-items:center;min-height:0}
-.media img,.media video{max-width:min(85vw,1100px);max-height:68vh;object-fit:contain;display:block;user-select:none}
-.ctrl{display:flex;align-items:center;gap:18px}
-.ctrl button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
-.ctrl button:hover{background:var(--pill)}
-.ctrl button[hidden]{display:none}
-.count{font-weight:400;color:var(--dim)}
-.title{text-align:center}
+/* banda a sangre */
+.band{height:min(78vh,760px);overflow:hidden}
+.band video,.band img{width:100%;height:100%;object-fit:cover;display:block}
 
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+/* blanco: què faig */
+.white{background:var(--paper);color:var(--ink)}
+.big{font-size:clamp(84px,20vw,290px);padding:40px var(--gut) 24px}
+.disc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:32px;padding:48px var(--gut);border-top:1px solid #000}
+.disc h2{font-size:clamp(56px,7vw,100px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start;margin-bottom:22px}
+.chips span{background:var(--chip);border-radius:4px;padding:3px 8px;font-size:11px}
+.disc p{max-width:46ch}
+.disc .go{display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:3px}
+.disc .pic{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--chip)}
+.disc .pic img,.disc .pic video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.disc{grid-template-columns:1fr}.disc .pic{aspect-ratio:4/3}}
+
+/* arxiu */
+.arxiu-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:40px var(--gut) 24px}
+.arxiu-head .big{padding:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:12px}
+.filters button{background:var(--chip);border-radius:6px;padding:7px 12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 var(--gut) 120px}
+.grid .card{aspect-ratio:1/1}
+.grid .card[hidden]{display:none}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+/* contacte */
+.contact{padding:72px var(--gut) 150px;display:grid;gap:28px}
+.contact .big{padding:0;color:var(--accent)}
+.contact a{font-family:var(--display);font-stretch:62%;font-weight:700;font-size:clamp(32px,5vw,72px);text-transform:uppercase;text-decoration:none;line-height:1}
+.contact a:hover{color:var(--accent)}
+.contact .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8a8a8a;margin-top:40px}
+
+/* menú flotante */
+.nav{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:stretch}
+.nav .star{text-decoration:none;background:var(--accent);color:var(--ink);border-radius:8px;width:62px;display:grid;place-items:center;font-size:30px;line-height:1}
+.nav .links{display:flex;background:var(--pill);border-radius:8px;padding:0 6px}
+.nav .links a{padding:13px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav .links a:hover{color:#fff}
+@media (max-width:420px){.nav .links a{padding:13px 8px;font-size:12px}.nav .star{width:48px}}
+
+/* visor */
+.viewer{position:fixed;inset:0;z-index:60;background:var(--accent);color:var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gut) calc(env(safe-area-inset-bottom,0px) + 20px)}
+.viewer[hidden]{display:none}
+.viewer .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.viewer .top b{font-size:clamp(32px,4vw,56px)}
+.viewer .stage{min-height:0;display:grid;place-items:center}
+.viewer .stage img,.viewer .stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.viewer .ctl{display:flex;justify-content:center;align-items:center;gap:20px}
+.viewer .btn{background:var(--ink);color:var(--accent);border-radius:8px;padding:9px 14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .art>*{transition:none}}
 </style>
 </head>
 <body>
 
-<nav class="head" aria-label="Secciones" id="head">
-  <button data-f="arxiu">Arxiu</button>
-  <button data-f="sobre">Sobre mi</button>
-  <button data-f="contacte">Contacte</button>
+<div class="logo"><a href="#top">Joan Nolla</a></div>
+
+<main id="top">
+  <section class="hero" aria-label="Projectes destacats">
+    <button class="card" id="cardA"><span class="art"></span><span class="name mono-up"></span><span class="swap" aria-hidden="true">↻</span></button>
+    <button class="card" id="cardB"><span class="art"></span><span class="name mono-up"></span><span class="swap" aria-hidden="true">↻</span></button>
+  </section>
+
+  <section class="intro" id="sobre">
+    <p>Dissenyador gràfic a Barcelona. M'interessa el que passa quan una imatge es mou, s'imprimeix o es converteix en marca.</p>
+    <div class="stamp mono-up"><b>8</b>projectes</div>
+  </section>
+
+  <div class="band"><video src="assets/macba.mp4" poster="assets/macba-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+
+  <div class="white">
+    <h1 class="disp big">Què faig</h1>
+    <div id="disciplines"></div>
+
+    <div class="arxiu-head" id="arxiu">
+      <h2 class="disp big">Arxiu</h2>
+      <div class="filters mono-up" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <section class="contact" id="contacte">
+    <h2 class="disp big">Contacte</h2>
+    <a href="mailto:tu-correo@dominio.com">tu-correo@dominio.com</a>
+    <a href="https://instagram.com/tu_usuario" target="_blank" rel="noopener">Instagram</a>
+    <div class="foot mono-up"><span>Joan Nolla · Disseny gràfic</span><span>Barcelona · 2026</span></div>
+  </section>
+</main>
+
+<nav class="nav mono-up" aria-label="Menú">
+  <a class="star" href="#top" aria-label="Inici">✳</a>
+  <div class="links"><a href="#arxiu">Arxiu</a><a href="#sobre">Sobre mi</a><a href="#contacte">Contacte</a></div>
 </nav>
 
-<div class="stage" id="stage"><div class="wheel" id="wheel"></div></div>
-<div class="label" id="label" aria-live="polite"></div>
-
-<div class="info" id="sobre"><div>
-  <p>Diseño gráfico. Audiovisual, editorial y branding. Barcelona.</p>
-</div></div>
-<div class="info" id="contacte"><div>
-  <a href="mailto:tu-correo@dominio.com">tu-correo@dominio.com</a>
-  <a href="https://instagram.com/tu_usuario" target="_blank" rel="noopener">Instagram</a>
-</div></div>
-
-<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mtitle">
-  <div class="media" id="media"></div>
-  <div class="title" id="mtitle"></div>
-  <div class="ctrl"><button id="prev" aria-label="Anterior">&#10094;</button><span class="count" id="count"></span><button id="next" aria-label="Siguiente">&#10095;</button></div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="top"><b class="disp" id="vt"></b><button class="btn mono-up" id="vclose">Tancar</button></div>
+  <div class="stage" id="vstage"></div>
+  <div class="ctl mono-up"><button class="btn" id="vprev" aria-label="Anterior">←</button><span id="vcount"></span><button class="btn" id="vnext" aria-label="Següent">→</button></div>
 </div>
 
 <script>
-/* Proyectos. La primera pieza de cada uno es la tarjeta de la rueda; al pulsarla se abren todas.
-   Imagen: "nombre" (usa assets/nombre-t.webp en la rueda y assets/nombre.webp en el visor). Vídeo: "nombre.mp4". */
+/* ==== CONTINGUT ====
+   Projectes: la primera peça és la portada. Imatge "nom" → assets/nom.webp ; vídeo "nom.mp4" → assets/nom.mp4 */
 const A="assets/";
 const PROJECTS=[
   {t:"Cal Besoret",tag:"branding",m:["besoret-2","besoret-1","besoret-4","besoret-7","besoret-3","besoret-5","besoret-6"]},
   {t:"MACBA Trenta",tag:"audiovisual",m:["macba.mp4"]},
-  {t:"Bricolage Grotesque",tag:"editorial",m:["bricolage-1"]},
+  {t:"A Alcoi",tag:"editorial",m:["alcoi-1","alcoi-3","alcoi-2"]},
   {t:"Raly",tag:"audiovisual",m:["raly.mp4"]},
   {t:"Caliu",tag:"editorial",m:["caliu-1"]},
-  {t:"Tipografía cinética",tag:"audiovisual",m:["tipo-cinetica.mp4"]},
-  {t:"A Alcoi",tag:"editorial",m:["alcoi-1","alcoi-3","alcoi-2"]},
+  {t:"Tipografia cinètica",tag:"audiovisual",m:["tipo-cinetica.mp4"]},
+  {t:"Bricolage Grotesque",tag:"editorial",m:["bricolage-1"]},
   {t:"Gràcies",tag:"audiovisual",m:["gracies.mp4"]}
 ];
-const isV=s=>s.endsWith(".mp4"),$=s=>document.querySelector(s);
-const stage=$("#stage"),wheel=$("#wheel"),label=$("#label"),modal=$("#modal"),media=$("#media");
+const DISC=[
+  {k:"branding",t:"Branding",chips:["Identitat visual","Packaging","Sistemes gràfics","Etiquetatge"],pic:"besoret-4",
+   p:"Identitats i envasos que expliquen d'on ve una cosa i per què és diferent, des del logotip fins a l'etiqueta."},
+  {k:"editorial",t:"Editorial",chips:["Revistes","Portades de disc","Espècimens tipogràfics","Impressió"],pic:"alcoi-3",
+   p:"Publicacions i objectes impresos on la tipografia i el material fan tanta feina com el contingut."},
+  {k:"audiovisual",t:"Audiovisual",chips:["Motion graphics","Tipografia cinètica","Títols","Edició"],pic:"raly.mp4",
+   p:"Peces en moviment per a institucions, marques i projectes propis, de la idea al muntatge final."}
+];
 
-/* tarjetas */
-const cards=PROJECTS.map((p,i)=>{
-  const c=document.createElement("button");c.className="card";c.dataset.tag=p.tag;c.setAttribute("aria-label",p.t);
-  const f=p.m[0],n=f.replace(".mp4","");
-  c.innerHTML=isV(f)?`<video src="${A+f}" poster="${A+n}-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${A+f}-t.webp" alt="">`;
-  c.addEventListener("click",()=>{if(!moved)openModal(i)});
-  c.addEventListener("mouseenter",()=>label.textContent=p.t);c.addEventListener("mouseleave",()=>label.textContent="");
-  c.addEventListener("focus",()=>label.textContent=p.t);
-  wheel.append(c);return c});
+const $=s=>document.querySelector(s),isV=f=>f.endsWith(".mp4"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const media=(f,cls="",auto=true)=>isV(f)
+  ?`<video class="${cls}" src="${A+f}" poster="${A+f.replace(".mp4","-poster.jpg")}" muted loop playsinline ${auto?"autoplay":""} preload="metadata"></video>`
+  :`<img class="${cls}" src="${A+f}.webp" alt="" loading="lazy" decoding="async">`;
 
-/* coloca las tarjetas visibles en círculo; el radio crece con el número de tarjetas */
-function layout(){
-  // tarjeta cuadrada del 12% del ancho (como la web anterior); el radio deja un hueco pequeño entre tarjetas (GAP)
-  const vis=cards.filter(c=>!c.hidden),n=vis.length;
-  const GAP=.14,cw=Math.max(80,innerWidth*.12),r=cw*(1+GAP)/(2*Math.tan(Math.PI/Math.max(n,3)));
-  wheel.style.setProperty("--cw",cw+"px");wheel.style.setProperty("--r",r+"px");wheel.style.setProperty("--step",360/Math.max(n,1));
-  vis.forEach((c,k)=>c.style.setProperty("--i",k));
-}
-addEventListener("resize",layout);
+/* hero: la targeta A mostra els projectes parells i la B els senars; canvien per torns */
+function heroCard(el,list){let i=0;const art=el.querySelector(".art"),nm=el.querySelector(".name");
+  art.innerHTML=list.map((p,k)=>media(p.m[0],k?"":"on")).join("");
+  const show=n=>{i=(n+list.length)%list.length;[...art.children].forEach((c,k)=>{c.classList.toggle("on",k===i);if(c.tagName==="VIDEO")k===i?c.play().catch(()=>{}):c.pause()});nm.textContent=list[i].t};
+  show(0);el.onclick=e=>{if(e.target.closest(".swap"))show(i+1);else openViewer(PROJECTS.indexOf(list[i]))};
+  return ()=>show(i+1)}
+const nextA=heroCard($("#cardA"),PROJECTS.filter((_,k)=>k%2===0)),nextB=heroCard($("#cardB"),PROJECTS.filter((_,k)=>k%2===1));
+if(!reduce){let t=0;setInterval(()=>{(t++%2?nextB:nextA)()},2600)}
 
-/* giro continuo + inercia con la rueda del ratón o arrastrando */
-let angle=0,extra=0,moved=false;const base=.25,friction=.94;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-addEventListener("wheel",e=>{if(!stage.classList.contains("off")&&!modal.classList.contains("on"))extra+=e.deltaY*.04},{passive:true});
-let dragX=null;
-stage.addEventListener("pointerdown",e=>{dragX=e.clientX;moved=false});
-addEventListener("pointermove",e=>{if(dragX===null)return;const dx=e.clientX-dragX;if(Math.abs(dx)>4)moved=true;angle+=dx*.35;extra=dx*.15;dragX=e.clientX});
-addEventListener("pointerup",()=>{dragX=null;setTimeout(()=>moved=false,0)});
-(function spin(){if(!modal.classList.contains("on")&&!stage.classList.contains("off")){extra*=friction;angle+=(reduce?0:base)+extra;wheel.style.setProperty("--a",angle)}requestAnimationFrame(spin)})();
+/* què faig */
+$("#disciplines").innerHTML=DISC.map(d=>`<article class="disc"><h2 class="disp">${d.t}</h2>
+  <div><div class="chips mono-up">${d.chips.map(c=>`<span>${c}</span>`).join("")}</div><p>${d.p}</p><a class="go mono-up" href="#arxiu" data-f="${d.k}">Veure projectes de ${d.t.toLowerCase()}</a></div>
+  <div class="pic">${media(d.pic)}</div></article>`).join("");
+
+/* arxiu */
+const grid=$("#grid");
+grid.innerHTML=PROJECTS.map((p,i)=>`<button class="card" data-tag="${p.tag}" data-i="${i}"><span class="art">${media(p.m[0],"on")}</span><span class="name mono-up">${p.t}</span></button>`).join("");
+grid.querySelectorAll(".card").forEach(c=>c.onclick=()=>openViewer(+c.dataset.i));
+const F={todo:"Tot",branding:"Branding",editorial:"Editorial",audiovisual:"Audiovisual"};
+$("#filters").innerHTML=Object.entries(F).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
+function filter(f){grid.querySelectorAll(".card").forEach(c=>c.hidden=!(f==="todo"||c.dataset.tag===f));
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)filter(b.dataset.f)});
+filter("todo");
+
+/* vídeos de la pàgina: només es reprodueixen quan es veuen */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.closest(".hero"))return;e.isIntersecting&&!reduce?v.play().catch(()=>{}):v.pause()}),{threshold:.25});
+document.querySelectorAll("video").forEach(v=>io.observe(v));
 
 /* visor */
-let gal=[],gi=0,gt="";
-function render(){const f=gal[gi];
-  media.innerHTML=isV(f)?`<video src="${A+f}" autoplay loop playsinline></video>`:`<img src="${A+f}.webp" alt="${gt}">`;
-  $("#count").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#prev").hidden=$("#next").hidden=gal.length<2}
-function openModal(i){const p=PROJECTS[i];gal=p.m;gi=0;gt=p.t;$("#mtitle").textContent=p.t;render();
-  modal.classList.add("on");modal.setAttribute("aria-hidden","false");cards.forEach(c=>{const v=c.querySelector("video");if(v)v.pause()});$("#next").focus()}
-function closeModal(){if(!modal.classList.contains("on"))return;modal.classList.remove("on");modal.setAttribute("aria-hidden","true");media.innerHTML="";
-  cards.forEach(c=>{const v=c.querySelector("video");if(v)v.play().catch(()=>{})})}
-$("#next").onclick=e=>{e.stopPropagation();gi=(gi+1)%gal.length;render()};
-$("#prev").onclick=e=>{e.stopPropagation();gi=(gi-1+gal.length)%gal.length;render()};
-modal.addEventListener("click",e=>{if(e.target===modal||e.target===media)closeModal()});
-addEventListener("keydown",e=>{if(!modal.classList.contains("on"))return;
-  if(e.key==="Escape")closeModal();if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()});
-
-/* cabecera: Arxiu muestra la rueda; Sobre mi y Contacte, su texto */
-function setFilter(f){closeModal();
-  stage.classList.toggle("off",f!=="arxiu");label.textContent="";
-  ["sobre","contacte"].forEach(id=>$("#"+id).classList.toggle("on",f===id));
-  layout();
-  document.querySelectorAll("#head button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
-  const u=new URL(location.href);f==="arxiu"?u.searchParams.delete("s"):u.searchParams.set("s",f);try{history.replaceState(null,"",u)}catch(e){}
-}
-document.querySelectorAll("#head button").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
-const start=new URLSearchParams(location.search).get("s");
-setFilter(["sobre","contacte"].includes(start)?start:"arxiu");
+let gal=[],gi=0;
+function render(){const f=gal[gi];$("#vstage").innerHTML=isV(f)?`<video src="${A+f}" autoplay loop playsinline controls></video>`:`<img src="${A+f}.webp" alt="">`;
+  $("#vcount").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#vprev").hidden=$("#vnext").hidden=gal.length<2}
+function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;render();$("#viewer").hidden=false;document.body.style.overflow="hidden";$("#vclose").focus()}
+function closeViewer(){$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
+$("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render()};
+addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")$("#vnext").click();if(e.key==="ArrowLeft")$("#vprev").click()});
 </script>
 </body>
 </html>

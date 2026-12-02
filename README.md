@@ -1,6 +1,5 @@
-# Portfoli · Joan
+# Portfoli · Joan Nolla
 
-Web portfolio minimalista: fondo gris claro, rueda 3D de proyectos (gira sola y acelera con la rueda del ratón o arrastrando), visor por proyecto y cabecera en rectángulo redondeado con Arxiu, Sobre mi y Contacte.
-
-- `index.html`: toda la web. Los proyectos están en la lista `PROJECTS`, dentro del `<script>`.
-- `assets/`: fotos (`.webp`, con miniatura `-t.webp`) y vídeos (`.mp4`, con póster `-poster.jpg`).
+- `index.html`: web actual. Portada amb dues targetes que van canviant de projecte, declaració, "Què faig" per disciplines, arxiu filtrable i contacte, amb un menú flotant a baix. Els projectes són a la llista `PROJECTS` i les disciplines a `DISC`, dins del `<script>`.
+- `rueda.html`: la versió anterior amb la roda 3D.
+- `assets/`: fotos (`.webp`, amb miniatura `-t.webp`) i vídeos (`.mp4`, amb pòster `-poster.jpg`).
