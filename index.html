@@ -145,6 +145,10 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .grid .card .art{inset:0}.grid .card .art>*{object-fit:cover}
 .grid .card .name{z-index:1;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .logo{mix-blend-mode:difference}.logo a{color:#fff!important}
+/* visor: marc horitzontal, la foto sempre sencera */
+.viewer .stage{position:relative;width:100%;height:auto!important;aspect-ratio:3/2;max-height:calc(100svh - 190px);align-self:center}
+.viewer .stage img,.viewer .stage video{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain}
+@media (max-width:860px){.viewer .stage{max-height:56svh}}
 </style>
 </head>
 <body>
