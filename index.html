@@ -122,7 +122,7 @@ a{color:inherit}
 
 <main id="top">
   <section class="hero" aria-label="Projectes destacats">
-    <button class="card" id="cardA"><span class="art"></span><span class="name mono-up"></span><span class="swap" aria-hidden="true">↻</span></button>
+    <button class="card" id="cardA"><span class="art"></span><span class="name mono-up"></span></button>
   </section>
 
   <section class="intro" id="sobre">
@@ -210,10 +210,10 @@ const media=(f,cls="",auto=true)=>!f?"":isV(f)
 function heroCard(el,list){let i=0;const art=el.querySelector(".art"),nm=el.querySelector(".name");
   art.innerHTML=list.map((p,k)=>p.tile?`<div class="tile r${p.tile}${k?"":" on"}">${Array(p.tile*8).fill(media(p.h,"",false)).join("")}</div>`:media(p.h||p.m[0],k?"":"on")).join("").replaceAll("-t.webp",".webp");
   const show=n=>{i=(n+list.length)%list.length;[...art.children].forEach((c,k)=>{c.classList.toggle("on",k===i);(c.tagName==="VIDEO"?[c]:[...c.querySelectorAll("video")]).forEach(v=>k===i?v.play().catch(()=>{}):v.pause())});nm.textContent=list[i].t};
-  show(0);el.onclick=e=>{if(e.target.closest(".swap"))show(i+1);else openViewer(PROJECTS.indexOf(list[i]))};
+  show(0);el.onclick=()=>openViewer(PROJECTS.indexOf(list[i]));
   return ()=>show(i+1)}
 const nextA=heroCard($("#cardA"),PROJECTS.filter(p=>p.m.length));
-if(!reduce)setInterval(nextA,2600);
+if(!reduce)setInterval(nextA,10000);
 
 /* què faig */
 $("#disciplines").innerHTML=DISC.map(d=>`<article class="disc"><h2 class="disp">${d.t}</h2>
