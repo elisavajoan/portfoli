@@ -88,7 +88,12 @@ a{color:inherit}
 .viewer[hidden]{display:none}
 .viewer .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .viewer .top b{font-size:clamp(32px,4vw,56px)}
-.viewer .stage{min-height:0;display:grid;place-items:center}
+.viewer .body{min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+.viewer .body:has(.desc:empty){grid-template-columns:1fr}
+.viewer .desc{max-width:52ch;font-size:15px;line-height:1.5;max-height:100%;overflow:auto}
+.viewer .desc:empty{display:none}
+@media (max-width:860px){.viewer .desc{max-height:none;overflow:visible}.viewer{overflow:auto;grid-template-rows:auto auto auto}.viewer .body{grid-template-columns:1fr;gap:20px}.viewer .stage{max-height:60vh}}
+.viewer .stage{min-height:0;height:100%;display:grid;place-items:center}
 .viewer .stage img,.viewer .stage video{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .viewer .ctl{display:flex;justify-content:center;align-items:center;gap:20px}
 .viewer .btn{background:var(--ink);color:var(--accent);border-radius:8px;padding:9px 14px}
@@ -138,7 +143,7 @@ a{color:inherit}
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="top"><b class="disp" id="vt"></b><button class="btn mono-up" id="vclose">Tancar</button></div>
-  <div class="stage" id="vstage"></div>
+  <div class="body"><div class="stage" id="vstage"></div><p class="desc" id="vdesc"></p></div>
   <div class="ctl mono-up"><button class="btn" id="vprev" aria-label="Anterior">←</button><span id="vcount"></span><button class="btn" id="vnext" aria-label="Següent">→</button></div>
 </div>
 
@@ -147,22 +152,28 @@ a{color:inherit}
    Projectes: la primera peça és la portada. Imatge "nom" → assets/nom.webp ; vídeo "nom.mp4" → assets/nom.mp4 */
 const A="assets/";
 const PROJECTS=[
-  {t:"Cal Besoret",tag:"branding",m:["besoret-2","besoret-1","besoret-4","besoret-7","besoret-3","besoret-5","besoret-6"]},
-  {t:"MACBA Trenta",tag:"audiovisual",m:["macba.mp4"]},
-  {t:"A Alcoi",tag:"editorial",m:["alcoi-1","alcoi-3","alcoi-2"]},
-  {t:"Raly",tag:"audiovisual",m:["raly.mp4"]},
-  {t:"Caliu",tag:"editorial",m:["caliu-1"]},
-  {t:"Tipografia cinètica",tag:"audiovisual",m:["tipo-cinetica.mp4"]},
-  {t:"Bricolage Grotesque",tag:"editorial",m:["bricolage-1"]},
-  {t:"Gràcies",tag:"audiovisual",m:["gracies.mp4"]}
+  {t:"Cal Besoret",tag:"packaging",m:["besoret-2","besoret-1","besoret-4","besoret-7","besoret-3","besoret-5","besoret-6"],
+   d:"Cal Besoret és una ampolla d'oli d'oliva verge en honor a la meva família, que fa oli des de fa moltes generacions i l'elabora a la cooperativa de Riudecanyes. El nom ve del renom de la casa al poble, que la família arrossega per la seva poca estatura. Confesso que el món de l'oli mai m'havia agradat i que de petit sempre m'havia avorrit. Precisament per això, aquest projecte és una manera de fer les paus amb aquesta herència i d'honorar el meu pare i totes les generacions que han treballat la terra abans que ell. L'etiqueta combina una tipografia condensada de gran format amb fotografies dels camps, els olivers i la feina del dia a dia, encaixades dins de les lletres. Hi ha dues versions, crema i verda, que comparteixen un mateix sistema gràfic."},
+  {t:"MACBA 30 aniversari",tag:"motion",m:["macba.mp4"],
+   d:"MACBA 30 aniversari és un treball de la universitat que consistia a crear una animació per celebrar els trenta anys del Museu d'Art Contemporani de Barcelona. Des de la seva obertura, el MACBA s'ha convertit en un dels grans referents culturals de la ciutat i en un punt de trobada per a l'art contemporani, i el repte era condensar aquesta trajectòria en una peça breu. L'animació havia de funcionar com una celebració, però també com una peça de comunicació del museu, pensada per ser vista en pantalla i compartida a les xarxes. Treballar amb el moviment em va permetre explorar el ritme, el temps i la transició entre imatge i tipografia com a part del missatge. El resultat és una felicitació animada que vol transmetre l'energia d'un museu que, després de trenta anys, continua mirant endavant."},
+  {t:"A Alcoi",tag:"packaging",m:["alcoi-1","alcoi-3","alcoi-2"],
+   d:"A Alcoi és una proposta de portada per al disc d'Ovidi Montllor, una de les veus més importants de la Nova Cançó. Alcoi va ser una ciutat de fàbriques tèxtils, i el projecte parteix d'aquesta memòria industrial per representar la classe obrera i treballadora que la va fer possible. Les lletres del títol estan fetes amb teixit esfilagarsat: un material gastat i trencat que parla de la feina a les fàbriques, però també de la resistència. En un context en què la cultura catalanoparlant era menystinguda i els cantants de la Nova Cançó patien la censura i l'opressió de l'Estat, la portada vol recordar que aquelles cançons eren també una forma de lluita. El packaging combina un exterior negre i sobri amb una funda de cartró cru, que remet a l'origen humil i treballador de la història que explica."},
+  {t:"Raly Visuals",tag:"motion",m:["raly.mp4"],
+   d:"Raly Visuals és un projecte de visuals que vaig crear de manera fictícia per a l'artista Raly. La idea era imaginar l'univers visual que podria acompanyar la seva música en directe i a les xarxes: imatges en moviment pensades per projectar-se darrere l'escenari durant un concert, i també per viure en format curt a les plataformes digitals. Sense un encàrrec real, el repte era escoltar la seva música i traduir-ne el ritme, l'energia i l'atmosfera en imatge, perquè so i visual funcionessin com una sola cosa. Vaig treballar les textures, el color i el moviment com si fossin part de la mateixa cançó, amb transicions que acompanyen els canvis d'intensitat del tema. El projecte és alhora un exercici de motion graphics i una proposta d'identitat visual per a un artista, que mostra com el disseny pot ampliar l'experiència d'escoltar música."},
+  {t:"Caliu",tag:"editorial",m:["caliu-1"],
+   d:"Caliu és una revista que vaig fer durant el segon curs del grau, dedicada a Ca Vidal, un restaurant de Perafort amb molta història. Aquest primer número explica la tradició de la casa, els seus orígens i, sobretot, la importància de la seva salsa, la peça que l'ha fet conegut i reconegut arreu. El format és un full plegat que es desplega a poc a poc, com una conversa a taula: cada plec descobreix una part de la història, des dels orígens fins als vins i la salsa, i obert del tot es converteix en un pòster. El nom, Caliu, fa referència a la brasa i a l'escalf de la cuina, però també a les persones que la mantenen viva generació rere generació. La revista vol transmetre aquesta calidesa a través de la fotografia, la tipografia i un to proper i familiar."},
+  {t:"Tipografia cinètica",tag:"motion",m:["tipo-cinetica.mp4"],d:""},
+  {t:"Bricolage Grotesque Mostra",tag:"editorial",m:["bricolage-1"],
+   d:"La Bricolage Grotesque és una tipografia que m'encanta i que considero una petita obra d'art. Aquest espècimen neix de les ganes de mostrar-la com es mereix: no com un simple catàleg de caràcters, sinó com un recorregut per tot allò que la fa única. Les seves formes expressives, el contrast entre pesos i la personalitat dels seus glifs es despleguen en làmines que juguen amb l'escala, deixant que la lletra ocupi tot l'espai quan cal i que respiri quan ho necessita. He organitzat els estils, els pesos, els números i els glifs com a capítols, perquè cada pàgina posi el focus en un aspecte concret de la família. L'objectiu era fer visible allò que sovint passa desapercebut: el detall de cada corba, el ritme de cada pes i la riquesa d'una tipografia pensada per ser mirada de prop."},
+  {t:"Gràcies",tag:"motion",m:["gracies.mp4"],d:""}
 ];
 const DISC=[
-  {k:"branding",t:"Branding",chips:["Identitat visual","Packaging","Sistemes gràfics","Etiquetatge"],pic:"besoret-4",
-   p:"Identitats i envasos que expliquen d'on ve una cosa i per què és diferent, des del logotip fins a l'etiqueta."},
-  {k:"editorial",t:"Editorial",chips:["Revistes","Portades de disc","Espècimens tipogràfics","Impressió"],pic:"alcoi-3",
+  {k:"editorial",t:"Editorial",chips:["Revistes","Espècimens tipogràfics","Llibres","Enquadernació"],pic:"caliu-1",
    p:"Publicacions i objectes impresos on la tipografia i el material fan tanta feina com el contingut."},
-  {k:"audiovisual",t:"Audiovisual",chips:["Motion graphics","Tipografia cinètica","Títols","Edició"],pic:"raly.mp4",
-   p:"Peces en moviment per a institucions, marques i projectes propis, de la idea al muntatge final."}
+  {k:"packaging",t:"Packaging",chips:["Etiquetatge","Portades de disc","Sistemes gràfics","Materials"],pic:"besoret-4",
+   p:"Envasos i objectes que expliquen d'on ve una cosa i per què és diferent, de l'etiqueta a la funda."},
+  {k:"motion",t:"Motion graphic",chips:["Animació","Tipografia cinètica","Visuals","Xarxes socials"],pic:"raly.mp4",
+   p:"Peces en moviment per a institucions, artistes i projectes propis, de la idea al muntatge final."}
 ];
 
 const $=s=>document.querySelector(s),isV=f=>f.endsWith(".mp4"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -188,7 +199,7 @@ $("#disciplines").innerHTML=DISC.map(d=>`<article class="disc"><h2 class="disp">
 const grid=$("#grid");
 grid.innerHTML=PROJECTS.map((p,i)=>`<button class="card" data-tag="${p.tag}" data-i="${i}"><span class="art">${media(p.m[0],"on")}</span><span class="name mono-up">${p.t}</span></button>`).join("");
 grid.querySelectorAll(".card").forEach(c=>c.onclick=()=>openViewer(+c.dataset.i));
-const F={todo:"Tot",branding:"Branding",editorial:"Editorial",audiovisual:"Audiovisual"};
+const F={todo:"Tot",editorial:"Editorial",packaging:"Packaging",motion:"Motion graphic"};
 $("#filters").innerHTML=Object.entries(F).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("");
 function filter(f){grid.querySelectorAll(".card").forEach(c=>c.hidden=!(f==="todo"||c.dataset.tag===f));
   document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}
@@ -203,7 +214,7 @@ document.querySelectorAll("video").forEach(v=>io.observe(v));
 let gal=[],gi=0;
 function render(){const f=gal[gi];$("#vstage").innerHTML=isV(f)?`<video src="${A+f}" autoplay loop playsinline controls></video>`:`<img src="${A+f}.webp" alt="">`;
   $("#vcount").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#vprev").hidden=$("#vnext").hidden=gal.length<2}
-function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;render();$("#viewer").hidden=false;document.body.style.overflow="hidden";$("#vclose").focus()}
+function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";$("#vclose").focus()}
 function closeViewer(){$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow=""}
 $("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render()};
 addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")$("#vnext").click();if(e.key==="ArrowLeft")$("#vprev").click()});
