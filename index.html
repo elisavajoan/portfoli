@@ -115,7 +115,7 @@ body.viewing .logo{z-index:70;opacity:1!important;pointer-events:auto}
 .view[hidden]{display:none!important}
 .view{animation:vin .45s ease both;min-height:100svh}
 @keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.view:not(#v-inici){padding-top:74px;padding-bottom:120px}
+.view:not(#v-inici){padding-top:74px;padding-bottom:0}
 .view .big.sub{padding-top:72px}
 .nav .star,.nav .links{background:rgba(255,255,255,.62)!important;color:#111!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.7),0 8px 28px rgba(0,0,0,.12)}.nav .links a{color:#111!important}
 .nav .links a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
@@ -197,9 +197,9 @@ body.on-home .sb{display:none}
 /* espai interior entre les guies i el contingut de l'arxiu */
 #v-arxiu{--in:clamp(14px,2vw,28px)}
 #v-sobre,#v-contacte{--in:clamp(14px,2vw,28px);--gut:calc(max(24px,env(safe-area-inset-left,0px)) + var(--in))}
-#v-sobre>.big:first-child{padding-top:var(--in)}#v-contacte .contact{padding-top:var(--in)}
+#v-sobre>.big:first-child{padding-top:var(--in)}#v-contacte .contact{padding-top:var(--in);padding-bottom:var(--in)}#v-contacte{min-height:0}
 #v-arxiu .arxiu-head{padding:var(--in) calc(var(--gut) + var(--in)) calc(var(--in) + 6px)}
-#v-arxiu .grid{gap:calc(var(--in)*2);padding-left:calc(var(--gut) + var(--in));padding-right:calc(var(--gut) + var(--in))}
+#v-arxiu .grid{gap:calc(var(--in)*2);padding-bottom:var(--in);padding-left:calc(var(--gut) + var(--in));padding-right:calc(var(--gut) + var(--in))}
 .pguides{position:absolute;left:0;top:0;width:100%;height:0;z-index:30;pointer-events:none;mix-blend-mode:difference;overflow:hidden}
 body.on-home .pguides{display:none}
 .sfoot{position:relative;z-index:31;color:var(--or);padding:0 var(--gut) env(safe-area-inset-bottom,0px);--in:clamp(14px,2vw,28px)}
@@ -422,7 +422,7 @@ function layoutGuides(anim){const pg=$("#pguides");if(!pg||cur==="inici"||!cur)r
     if(cs.length){const xs=[...new Set(cs.map(c=>Math.round(c.l)))].sort((a,b)=>a-b),ys=[...new Set(cs.map(c=>Math.round(c.t)))].sort((a,b)=>a-b);
       const g=xs.length>1?(xs[1]-Math.round(cs.find(c=>Math.round(c.l)===xs[0]).r))/2:12,top=ys[0]-g,bot=Math.max(...cs.map(c=>c.b))+g;
       
-      ys.forEach((y,i)=>{if(i)hL(y-g,0,W,i%2)});hL(top,0,W);hL(bot,0,W,1);
+      ys.forEach((y,i)=>{if(i)hL(y-g,0,W,i%2)});hL(top,0,W);if(Math.abs(bot-end)>3)hL(bot,0,W,1);
       xs.forEach((x,i)=>{if(i)vL(x-g,top,bot,i%2)})}}
   pg.style.height=H+"px";pg.classList.remove("run");pg.innerHTML=L.join("");
   if(anim&&!reduce){[...pg.children].forEach((n,i)=>n.style.animationDelay=Math.min(i*.035,.5)+"s");void pg.offsetWidth;pg.classList.add("run")}}
