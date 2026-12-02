@@ -193,6 +193,21 @@ body.on-home .sb{display:none}
 .guides .gh{left:0;right:0;height:1px;transform:scaleX(0);transform-origin:left;animation:gdraw 1.4s cubic-bezier(.7,0,.2,1) .5s forwards}
 .guides .gv+.gv{transform-origin:bottom}.guides .gh+.gh{transform-origin:right}
 @keyframes gdraw{to{transform:none}}
+/* guies a la resta d'apartats: primer es dibuixen les línies, després apareix el contingut */
+.pguides{position:fixed;inset:0;z-index:30;pointer-events:none;mix-blend-mode:difference}
+body.on-home .pguides{display:none}
+.pguides i{position:absolute;background:#fff;opacity:.55}
+.pguides .gv{top:0;bottom:0;width:1px;transform-origin:top}
+.pguides .gv:nth-child(1){left:calc(var(--gut) - 1px)}.pguides .gv:nth-child(2){right:calc(var(--gut) - 1px);transform-origin:bottom}
+.pguides .gh{left:0;right:0;height:1px;transform-origin:left}
+.pguides .gh:nth-child(3){top:calc(env(safe-area-inset-top,0px) + 74px)}.pguides .gh:nth-child(4){bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 58px);transform-origin:right}
+.pguides.run .gv{animation:pgv .9s cubic-bezier(.7,0,.2,1) both}.pguides.run .gv:nth-child(2){animation-delay:.08s}
+.pguides.run .gh{animation:pgh .9s cubic-bezier(.7,0,.2,1) .18s both}.pguides.run .gh:nth-child(4){animation-delay:.26s}
+@keyframes pgv{from{transform:scaleY(0)}to{transform:none}}
+@keyframes pgh{from{transform:scaleX(0)}to{transform:none}}
+.view.enter>*{animation:pcont .7s cubic-bezier(.2,.7,.2,1) .95s both}
+@keyframes pcont{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pguides.run i,.view.enter>*{animation:none}}
 body.flying .guides{opacity:0;transition:opacity .2s}
 #v-inici .hi{min-height:calc(100svh - 120px);justify-content:center;padding-bottom:18svh}@media (max-width:600px){#v-inici .hi{padding-bottom:8svh}}
 #v-inici .intro-logo,#v-inici .home-line{color:#fff;mix-blend-mode:difference}
@@ -284,6 +299,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 
 <div class="sb" aria-hidden="true"><div class="sb-thumb"></div></div>
 <div class="cur" aria-hidden="true"></div>
+<div class="pguides" id="pguides" aria-hidden="true"><i class="gv"></i><i class="gv"></i><i class="gh"></i><i class="gh"></i></div>
 <nav class="nav mono-up" aria-label="Menú">
   <a class="star" href="#inici" aria-label="Inici"><span class="dot"></span></a>
   <div class="links"><a href="#arxiu">Arxiu</a><a href="#sobre">Sobre mi</a><a href="#contacte">Contacte</a></div>
@@ -368,6 +384,8 @@ function go(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice
   document.querySelectorAll(".view").forEach(el=>{const on=el.dataset.view===v;el.hidden=!on;el.querySelectorAll("video").forEach(x=>on?(x.closest(".art,.tile")&&!x.closest(".on")?0:x.play().catch(()=>{})):x.pause())});
   document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   scrollTo({top:pos[v]||0,behavior:"instant"});
+  if(v!=="inici"){const pg=$("#pguides"),el=document.querySelector(`.view[data-view="${v}"]`);pg.classList.remove("run");el.classList.remove("enter");void pg.offsetWidth;pg.classList.add("run");el.classList.add("enter");
+    clearTimeout(el._et);el._et=setTimeout(()=>el.classList.remove("enter"),1800)}
   if(from&&v!=="inici"&&!reduce)flyLogo(big,from)}
 /* el logo gran vola i s'encongeix fins al header */
 function flyLogo(big,r){const hd=document.querySelector(".logo svg"),to=hd.getBoundingClientRect(),c=big.cloneNode(true);
