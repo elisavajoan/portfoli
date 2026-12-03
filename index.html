@@ -167,6 +167,10 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .nav .star .dot{transition:transform .5s .1s cubic-bezier(.3,1.6,.5,1)}
 body.on-home .nav .star{width:0!important;margin-right:-6px;opacity:0;transform:scale(.3);pointer-events:none}
 body.on-home .nav .star .dot{transform:scale(0)}
+.nav .moon{overflow:hidden;transition:width .55s cubic-bezier(.3,1.4,.5,1),margin .55s cubic-bezier(.3,1.4,.5,1),opacity .35s ease,transform .55s cubic-bezier(.3,1.4,.5,1)}
+.nav .moon i{transition:transform .5s .1s cubic-bezier(.3,1.6,.5,1)}
+body.on-home .nav .moon{width:0!important;margin-left:-6px;opacity:0;transform:scale(.3);pointer-events:none;border:0}
+body.on-home .nav .moon i{transform:scale(0)}
 /* botons sense radi */
 .card,.grid .card,.disc .pic{border-radius:0!important}
 .nav .star,.nav .links,.nav .moon,.filters button,.viewer .btn{border-radius:6px!important}.chips span{border-radius:999px!important}
