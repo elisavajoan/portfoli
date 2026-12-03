@@ -622,7 +622,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.activeTexture(gl.TEXTURE0);
      gl.uniform1i(U("T2"),1);gl.uniform2f(U("I2"),c.width,c.height);n2=1};
    img2.src=A+"fotos/home-bn.webp";
-   /* vídeo horitzontal (assets/fotos/home-video.mp4, o .webm si el navegador no llegeix mp4): cada fotograma passa a la textura del mig */
+   /* vídeo dels ocells (assets/fotos/home-video.mp4, o .webm si el navegador no llegeix mp4): cada fotograma passa a la textura del mig */
    const t3=gl.createTexture(),hv=document.createElement("video");let hvOk=false;
    Object.assign(hv,{muted:true,loop:true,playsInline:true,preload:"auto"});hv.setAttribute("muted","");hv.setAttribute("playsinline","");
    hv.addEventListener("loadeddata",()=>{hvOk=true;gl.uniform2f(U("I3"),hv.videoWidth,hv.videoHeight)});
