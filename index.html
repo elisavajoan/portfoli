@@ -586,6 +586,16 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec3 o=mix(mix(cA,mid,smoothstep(0.,.5,wb)),mix(mid,cB,.85),smoothstep(.5,1.,wb));
    o=mix(o,min(o,cC*1.15),au2*.9*m3);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
+   /* filaments de fum que bateguen (referència touchdesigner), pintats amb el mateix degradat vermell-negre / blanc-negre */
+   vec2 fc=vec2(.5+.12*sin(t*.23),.5+.1*cos(t*.19)),fp=(uv-fc)*vec2(ar,1.);float fd=dot(fp,fp);
+   float pul=.5+.5*sin(t*.7)*sin(t*.31+1.),rad=.22+.3*pul;
+   vec2 pp=fp*2.2+w2*1.2+vec2(t*.05,-t*.04);float rg=0.,am=.6;
+   for(int k=0;k<4;k++){rg+=am*pow(1.-abs(2.*n(pp)-1.),5.);pp=pp*2.1+vec2(3.1,7.7)+t*.03;am*=.55;}
+   float fall=exp(-fd/(rad*rad)),core=exp(-fd/(rad*rad*.12))*.6;
+   float sp=step(.6,hs(floor(gl_FragCoord.xy)+floor(t*24.)))*fall*.35*(.4+pul);
+   float wsp=clamp(rg*2.6*fall+core*(rg+.3)+sp*(.3+rg),0.,1.);
+   float kW=smoothstep(-.6,.6,cos(t*.32));
+   o=mix(o,o*.3,fall*.75);o=mix(o,mix(RD,WH,kW),smoothstep(.05,.7,wsp));
    gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
