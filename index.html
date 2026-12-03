@@ -661,7 +661,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.activeTexture(gl.TEXTURE0);
      gl.uniform1i(U("T2"),1);gl.uniform2f(U("I2"),c.width,c.height);n2=1};
    img2.src=A+"fotos/home-bn.webp";
-   /* vídeo dels ocells (assets/fotos/home-video.mp4, o .webm si el navegador no llegeix mp4): cada fotograma passa a la textura del mig */
+   /* vídeo dels ocells (assets/fotos/home-ocells.mp4, o .webm si el navegador no llegeix mp4): cada fotograma passa a la textura del mig */
    const t3=gl.createTexture(),hv=document.createElement("video");let hvOk=false;
    Object.assign(hv,{muted:true,loop:true,playsInline:true,preload:"auto"});hv.setAttribute("muted","");hv.setAttribute("playsinline","");
    hv.addEventListener("loadeddata",()=>{hvOk=true;gl.uniform2f(U("I3"),hv.videoWidth,hv.videoHeight)});
@@ -672,7 +672,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
      x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
-     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw);hv.src=A+"fotos/home-video."+(hv.canPlayType('video/mp4; codecs="avc1.4D401F"')?"mp4":"webm");if(!reduce)hv.play().catch(()=>{})};
+     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw);hv.src=A+"fotos/home-ocells."+(hv.canPlayType('video/mp4; codecs="avc1.4D401F"')?"mp4":"webm");if(!reduce)hv.play().catch(()=>{})};
    img.src=A+"fotos/home-bn2.webp";
    addEventListener("resize",()=>ready&&fit());
    const PT=new Float32Array(30),uP=U("P");let pi=0,lpx=-1,lpy=-1;
