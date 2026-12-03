@@ -76,6 +76,23 @@ a{color:inherit}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .card .name{bottom:12px;font-size:11px}}
 
 /* contacte */
+.cgrid{display:grid;margin:0 calc(var(--gut) - var(--in));grid-template-columns:repeat(2,minmax(0,1fr))}
+.gcell{padding:var(--in);min-width:0}
+.clink{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(var(--in) + 4px);padding-bottom:calc(var(--in) + 4px);text-decoration:none;color:var(--or);font-size:clamp(14px,1.3vw,18px)!important;font-family:var(--mono)!important;font-weight:400!important;text-transform:uppercase!important;transition:background .2s,color .2s}
+.clink i{font-style:normal;font-size:1.3em}.clink:hover{background:var(--or);color:var(--bg);opacity:1!important}
+.cform .gcell{display:flex;flex-direction:column;gap:22px;color:var(--or)}
+.cform b{font-family:var(--display);font-stretch:62%;font-size:clamp(28px,3.2vw,48px);line-height:.95;letter-spacing:-.01em}
+.cform input:not([type=checkbox]),.cform select,.cform textarea{width:100%;border:0;border-bottom:1px solid var(--or);border-radius:0;background:transparent;color:var(--or);font:15px/1.4 var(--mono);padding:6px 0;outline:none;resize:vertical;-webkit-appearance:none;appearance:none}
+.cform textarea{flex:1;min-height:130px}
+.cform :is(input,select,textarea):focus-visible{border-bottom-width:2px}
+.cform .sel{position:relative;display:block}.cform .sel::after{content:"";position:absolute;right:4px;top:40%;width:8px;height:8px;border:solid var(--or);border-width:0 1px 1px 0;transform:translateY(-50%) rotate(45deg);pointer-events:none}
+.cform select{padding-right:24px;cursor:pointer}.cform select:invalid{opacity:.55}.cform option{color:#000}
+.csend{justify-content:flex-start}.csend p{font-size:11px!important;margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:11px!important;cursor:pointer}.chk input{margin:1px 0 0;accent-color:var(--or)}
+.send{align-self:flex-start;margin-top:auto;background:var(--or);color:var(--bg);border:0;border-radius:6px;font-family:var(--display);font-stretch:62%;font-size:clamp(44px,5.5vw,84px);line-height:1;text-transform:uppercase;padding:.12em .45em .08em;cursor:pointer;transition:opacity .2s}
+.send:hover{opacity:.75}
+.cform .msg{font-size:12px}
+@media (max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.cform .gcell{gap:14px}}
 .contact{padding:72px var(--gut) 150px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.contact a{overflow-wrap:anywhere}
 .contact .big{padding:0;color:var(--accent)}
 .contact a{font-family:var(--display);font-stretch:62%;font-weight:700;font-size:clamp(32px,5vw,72px);text-transform:uppercase;text-decoration:none;line-height:1}
@@ -334,9 +351,25 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
   <div class="view" id="v-contacte" data-view="contacte" hidden>
     <section class="contact">
       <h1 class="disp big">Contacte</h1>
-      <a href="mailto:graciesstudio@gmail.com">graciesstudio@gmail.com</a>
-      <a href="https://www.instagram.com/gracies______gracies/" target="_blank" rel="noopener">Instagram</a>
     </section>
+    <div class="cgrid clinks">
+      <a class="gcell clink mono-up" href="mailto:graciesstudio@gmail.com"><span>graciesstudio@gmail.com</span><i aria-hidden="true">↗</i></a>
+      <a class="gcell clink mono-up" href="https://www.instagram.com/gracies______gracies/" target="_blank" rel="noopener"><span>instagram</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <form class="cgrid cform" id="cform">
+      <label class="gcell"><b>com et dius?*</b><input name="nom" required autocomplete="name"></label>
+      <label class="gcell"><b>nom del projecte o empresa</b><input name="empresa" autocomplete="organization"></label>
+      <label class="gcell"><b>com et puc ajudar?*</b><span class="sel"><select name="tipus" required><option value="" selected disabled>tria el tipus de projecte</option><option>editorial</option><option>packaging</option><option>fotografia</option><option>motion graphic</option><option>identitat visual</option><option>un altre</option></select></span></label>
+      <label class="gcell"><b>tens un pressupost?*</b><span class="sel"><select name="pressupost" required><option value="" selected disabled>no n'estic segur… ajuda'm!</option><option>no n'estic segur</option><option>menys de 1.000 €</option><option>de 1.000 a 3.000 €</option><option>més de 3.000 €</option></select></span></label>
+      <label class="gcell"><b>el teu correu*</b><input name="correu" type="email" required autocomplete="email"></label>
+      <label class="gcell"><b>un telèfon per contactar-te*</b><input name="telefon" type="tel" required autocomplete="tel"></label>
+      <label class="gcell tall"><b>explica'm breument el projecte*</b><textarea name="missatge" rows="5" required></textarea></label>
+      <div class="gcell csend">
+        <label class="chk mono-up"><input type="checkbox" required> accepto que facis servir aquestes dades per respondre'm</label>
+        <p class="mono-up">*els camps amb asterisc són obligatoris.</p>
+        <button type="submit" class="send">enviar</button>
+      </div>
+    </form>
   </div>
 </main>
 <footer class="sfoot" id="sfoot">
@@ -454,6 +487,8 @@ function layoutGuides(anim){const pg=$("#pguides");if(!pg||cur==="inici"||!cur)r
   const hL=(y,x1,x2,r)=>L.push(`<i class="gh${r?" r":""}" style="top:${Math.round(y)}px;left:${Math.round(x1)}px;width:${Math.round(x2-x1)}px"></i>`);
   const lx=Math.min(g0,gut)-1,rx=W-Math.min(g0,gut);
   vL(lx,0,H);vL(rx,0,H,1);hL(head,0,W);hL(end,0,W,1);
+  if(cur==="contacte")document.querySelectorAll("#v-contacte .cgrid").forEach(gd=>{const cl=[...gd.querySelectorAll(":scope>.gcell")].map(ab);if(!cl.length)return;
+    [...new Set(cl.map(c=>c.t))].forEach((t,i)=>hL(t,0,W,i%2));cl.forEach((c,i)=>{if(c.l>lx+4)vL(c.l,c.t,c.b,i%2)})});
   if(ft){const cl=[...ft.querySelectorAll(".fcells>*")].map(ab);const rows=[...new Set(cl.map(c=>c.t))];
     rows.forEach((t,i)=>{if(i)hL(t,lx,rx,i%2)});const rb=Math.max(...cl.map(c=>c.b));hL(rb,0,W,1);
     cl.forEach((c,i)=>{if(c.l>lx+4)vL(c.l,c.t,c.b,i%2)});hL(ab(ft).b-1,0,W)}
@@ -488,6 +523,10 @@ filter("todo");
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.closest(".hero"))return;e.isIntersecting&&!reduce?v.play().catch(()=>{}):v.pause()}),{threshold:.25});
 document.querySelectorAll("video").forEach(v=>io.observe(v));
 
+/* formulari de contacte: obre el correu amb les respostes ja escrites */
+{const f=$("#cform");if(f)f.addEventListener("submit",e=>{e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f),g=k=>(d.get(k)||"").toString().trim();
+  const body=[`Nom: ${g("nom")}`,g("empresa")&&`Projecte o empresa: ${g("empresa")}`,`Tipus: ${g("tipus")}`,`Pressupost: ${g("pressupost")}`,`Correu: ${g("correu")}`,`Telèfon: ${g("telefon")}`,"",g("missatge")].filter(x=>x!==""&&x!==false).join("\n");
+  location.href="mailto:graciesstudio@gmail.com?subject="+encodeURIComponent(`Nou projecte: ${g("tipus")} · ${g("nom")}`)+"&body="+encodeURIComponent(body)})}
 /* visor */
 let gal=[],gi=0,atm=0,rtok=0,vh=false;
 /* carrusel automàtic: cada imatge 3,5 s, els vídeos 8 s */
