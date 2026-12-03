@@ -281,7 +281,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 @media (hover:hover) and (pointer:fine){
   html,body,a,button,.hi,.sb,.sb-thumb{cursor:none!important}
   .cur{position:fixed;left:0;top:0;z-index:100;width:40px;height:40px;padding:0;box-sizing:border-box;margin:-20px 0 0 -20px;pointer-events:none;
-    mix-blend-mode:difference;transition:opacity .2s;opacity:0;will-change:transform}
+    mix-blend-mode:difference;transition:opacity .2s;opacity:0;will-change:transform;contain:layout style size}
   .cur::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;transform:scale(.45);transition:transform .25s ease}
   .cur.on{opacity:1}
   .cur.c-big::after{transform:scale(1)}
@@ -570,11 +570,14 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 }
 
 /* cursor propi */
-{const c=$(".cur");if(c&&matchMedia("(hover:hover) and (pointer:fine)").matches){let x=-99,y=-99,tx=x,ty=y;
- addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;c.classList.add("on");c.classList.toggle("c-big",!!e.target.closest("a,button,.card"))},{passive:true});
- document.addEventListener("pointerleave",()=>c.classList.remove("on"));
- addEventListener("pointerdown",()=>c.classList.add("c-down"));addEventListener("pointerup",()=>c.classList.remove("c-down"));
- const loop=()=>{x+=(tx-x)*(reduce?1:.28);y+=(ty-y)*(reduce?1:.28);c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(loop)};loop()}}
+{const c=$(".cur");if(c&&matchMedia("(hover:hover) and (pointer:fine)").matches){let tx=-99,ty=-99,big=false,raf=0,on=false;
+ /* el cercle va enganxat al ratolí: es mou al mateix fotograma, sense retard ni bucle continu */
+ const put=()=>{raf=0;c.style.transform=`translate3d(${tx}px,${ty}px,0)`};
+ addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY;if(!on){on=true;c.classList.add("on")}
+  const b=!!(e.target.closest&&e.target.closest("a,button,.card"));if(b!==big){big=b;c.classList.toggle("c-big",b)}
+  if(!raf)raf=requestAnimationFrame(put)},{passive:true});
+ document.addEventListener("pointerleave",()=>{on=false;c.classList.remove("on")});
+ addEventListener("pointerdown",()=>c.classList.add("c-down"));addEventListener("pointerup",()=>c.classList.remove("c-down"))}}
 
 /* home: guies com a la coberta del llibre — retícula fina al voltant del logo */
 {const G=$("#guides"),lg=document.querySelector(".intro-logo");if(G&&lg){const [v1,v2,h1,h2]=G.children;
