@@ -113,13 +113,24 @@ body.viewing .logo{z-index:70;opacity:1!important;pointer-events:auto}
 *{text-transform:lowercase!important}
 /* botons i títols en cursiva bold */
 html body :is(h1,h2,h3,.big,button,.btn,.nav .links a,.card .name){font-weight:700!important;font-style:italic!important}
+
+/* mode nit */
+.nav .moon{width:48px;display:grid;place-items:center;padding:0;cursor:pointer}
+.nav .moon i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);display:block;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+html[data-theme=dark] .nav .moon i{transform:rotate(180deg)}
+html[data-theme=dark]{--bg:#0b0b0b;--or:#f2f2f2;--soft:#1e1e1e;color-scheme:dark}
+html[data-theme=dark] .nav .star,html[data-theme=dark] .nav .links,html[data-theme=dark] .nav .moon{background:rgba(24,24,24,.6)!important;color:#eee!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.4)}
+html[data-theme=dark] .nav .links a{color:#eee!important}
+html[data-theme=dark] .disc{border-top-color:rgba(255,255,255,.16)}
+html[data-theme=dark] .chips span{border-color:rgba(255,255,255,.3)}
+html,body,.viewer{transition:background-color .4s ease,color .4s ease}
 /* 4 apartats, cadascun amb el seu scroll */
 .view[hidden]{display:none!important}
 .view{animation:vin .45s ease both;min-height:100svh}
 @keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .view:not(#v-inici){padding-top:74px;padding-bottom:0}
 .view .big.sub{padding-top:72px}
-.nav .star,.nav .links{background:rgba(255,255,255,.62)!important;color:#111!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.7),0 8px 28px rgba(0,0,0,.12)}.nav .links a{color:#111!important}
+.nav .star,.nav .links,.nav .moon{background:rgba(255,255,255,.62)!important;color:#111!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.7),0 8px 28px rgba(0,0,0,.12)}.nav .links a{color:#111!important}
 .nav .links a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
 /* scrollbar propi */
@@ -156,7 +167,7 @@ body.on-home .nav .star{width:0!important;margin-right:-6px;opacity:0;transform:
 body.on-home .nav .star .dot{transform:scale(0)}
 /* botons sense radi */
 .card,.grid .card,.disc .pic{border-radius:0!important}
-.nav .star,.nav .links,.filters button,.viewer .btn{border-radius:6px!important}.chips span{border-radius:999px!important}
+.nav .star,.nav .links,.nav .moon,.filters button,.viewer .btn{border-radius:6px!important}.chips span{border-radius:999px!important}
 /* arxiu: la imatge omple el quadrat */
 .grid .card .art{inset:0}.grid .card .art>*{object-fit:cover}
 .grid .card .name{z-index:1;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
@@ -244,6 +255,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 }
 @media not ((hover:hover) and (pointer:fine)){.cur{display:none}}
 </style>
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
 <body>
 
@@ -321,6 +333,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 <nav class="nav mono-up" aria-label="Menú">
   <a class="star" href="#inici" aria-label="Inici"><span class="dot"></span></a>
   <div class="links"><a href="#arxiu">Arxiu</a><a href="#sobre">Sobre mi</a><a href="#contacte">Contacte</a></div>
+  <button class="moon" id="theme" type="button" aria-label="Mode nit" aria-pressed="false"><i></i></button>
 </nav>
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
@@ -430,6 +443,8 @@ function layoutGuides(anim){const pg=$("#pguides");if(!pg||cur==="inici"||!cur)r
   pg.style.height=H+"px";pg.classList.remove("run");pg.innerHTML=L.join("");
   if(anim&&!reduce){[...pg.children].forEach((n,i)=>n.style.animationDelay=Math.min(i*.035,.5)+"s");void pg.offsetWidth;pg.classList.add("run")}}
 {const lg=document.querySelector(".logo svg"),fm=document.querySelector("#sfoot .fmark");if(lg&&fm){const c=lg.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));fm.appendChild(c)}}
+{const tb=$("#theme");const sync=()=>tb.setAttribute("aria-pressed",document.documentElement.dataset.theme==="dark");sync();
+ tb.addEventListener("click",()=>{const d=document.documentElement.dataset.theme!=="dark";if(d)document.documentElement.dataset.theme="dark";else delete document.documentElement.dataset.theme;try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}sync()})}
 addEventListener("resize",()=>layoutGuides(false));addEventListener("load",()=>layoutGuides(false));
 /* el logo gran vola i s'encongeix fins al header */
 function flyLogo(big,r){const hd=document.querySelector(".logo svg"),to=hd.getBoundingClientRect(),c=big.cloneNode(true);
