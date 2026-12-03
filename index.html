@@ -547,13 +547,13 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 {const cv=$("#fluid"),box=$("#intro"),gl=cv&&(cv.getContext("webgl",{premultipliedAlpha:false,antialias:false})||cv.getContext("experimental-webgl"));
  if(gl){
   const vs="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
-  const fs=`precision highp float;varying vec2 v;uniform sampler2D T,T2,T3,T4;uniform vec2 R,I,I2,I3,I4,M;uniform vec3 P[10];uniform float t,a,h;
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D T,T2,T3;uniform vec2 R,I,I2,I3,M;uniform vec3 P[10];uniform float t,a,h;
   float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
   float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<3;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
   vec2 cov(vec2 uv,vec2 S,float ar){float ia=S.x/S.y;vec2 c=uv-.5;if(ar>ia)c.y*=ia/ar;else c.x*=ar/ia;return c;}
   float smp(sampler2D X,vec2 st,float sh){return (texture2D(X,st+vec2(sh,0)).r+texture2D(X,st).r+texture2D(X,st-vec2(sh,0)).r)/3.;}
-  void main(){vec2 uv=v;float ar=R.x/R.y;vec2 c=cov(uv,I,ar),c2=cov(uv,I2,ar),c3;float s3=1.;c3=(uv-vec2(.5,.5))*vec2(ar,1.)/vec2(I3.x/I3.y*s3,s3);
+  void main(){vec2 uv=v;float ar=R.x/R.y;vec2 c=cov(uv,I,ar),c2=cov(uv,I2,ar),c3;float s3=.72;c3=(uv-vec2(.5,.5))*vec2(ar,1.)/vec2(I3.x/I3.y*s3,s3);
    vec2 q=(uv-.5)*vec2(ar,1.)*1.2;
    vec2 w1=vec2(fb(q+t*.06),fb(q+vec2(5.2,1.3)-t*.05));
    vec2 w2=vec2(fb(q+3.*w1+vec2(1.7,9.2)+t*.08),fb(q+3.*w1+vec2(8.3,2.8)-t*.07));
@@ -564,7 +564,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec2 st=(c+off)*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    vec2 st2=(c2+off*1.3)*(1.-a*.25)+.5;st2=abs(mod(st2+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
-   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=0.;/* sense retrat al fons */st3=clamp(st3,0.,1.);
+   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=smoothstep(0.,.08,st3.x)*smoothstep(1.,.92,st3.x)*smoothstep(0.,.1,st3.y)*smoothstep(1.,.9,st3.y);st3=clamp(st3,0.,1.);
    float lA=smp(T,st,sh),lB=smp(T2,st2,sh),lC=smp(T3,st3,sh);
    /* filaments de fum que bateguen per sota de les fotos: amb el seu propi mapa de degradat vermell-negre, només es veuen, suaus, a les zones fosques */
    vec2 fc=vec2(.5+.12*sin(t*.23),.5+.1*cos(t*.19)),fp=(uv-fc)*vec2(ar,1.);float fd=dot(fp,fp);
@@ -588,7 +588,10 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float iB=smoothstep(.42,.58,smoothstep(-.6,.6,sin(t*.32-1.9))+(fb(q*1.3-w1*1.1+vec2(4.1,2.7)-t*.04)-.5)*.9);
    vec3 cA=mix(mix(K0,WH,sA),mix(WH,K0,sA),iA);
    vec3 cB=mix(mix(WH,K0,sB),mix(K0,WH,sB),iB);
-   vec3 cC=mix(K0,WH,smoothstep(0.,1.,clamp(lC+g,0.,1.)));
+   /* vídeo del mig: mateix blanc i negre i la mateixa inversió per taques, amb un altre desfasament */
+   float sC=smoothstep(0.,1.,clamp(lC+g,0.,1.));
+   float iC=smoothstep(.42,.58,smoothstep(-.6,.6,sin(t*.32-3.8))+(fb(q*1.4+w1*1.3+vec2(7.3,1.9)+t*.045)-.5)*.9);
+   vec3 cC=mix(mix(K0,WH,sC),mix(WH,K0,sC),iC);
    vec2 bc2=vec2(.5+.34*cos(t*.15+2.)+.08*sin(t*.5),.5+.28*sin(t*.12+1.)+.07*cos(t*.37));
    float au2=1.-smoothstep(.05,.55,length((uv-bc2)*vec2(ar,1.))+(fb(q*1.4-w2*2.+t*.1)-.5)*.45);
    /* taronja i blau es reparteixen la pantalla i es troben al mig amb una frontera líquida */
@@ -596,16 +599,9 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float wb=clamp(smoothstep(.3,.7,fr)+au*.6,0.,1.);
    vec3 mid=1.-(1.-cA)*(1.-cB);
    vec3 o=mix(mix(cA,mid,smoothstep(0.,.5,wb)),mix(mid,cB,.85),smoothstep(.5,1.,wb));
-   o=mix(o,min(o,cC*1.15),au2*.9*m3);
+   o=mix(o,mix(min(o,cC*1.15),cC,.55),au2*.92*m3);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
    float dk=1.-smoothstep(.12,.6,dot(o,vec3(.299,.587,.114)));o=mix(o,mix(K0,RD,s0),s0*dk*.75);
-   /* aura d'un cavall que travessa la pantalla al galop i deixa una estela granulada; molt suau */
-   float hf=fract(max(t-3.,0.)/22.),hx=mix(-.4,1.4,hf/.62),hv=hf<.62?sin(3.1416*hf/.62):0.;
-   vec2 hc=vec2(hx,.42+.012*sin(t*6.5)),hp=(uv-hc)*vec2(ar,1.)/.46;float hAR=I4.x/I4.y,hm=0.,hw=1.;
-   for(int k=0;k<10;k++){vec2 ht=vec2(hp.x/hAR+.5+float(k)*.035,hp.y+.5+(n(vec2(hp.y*30.,float(k)))-.5)*.012*float(k));
-     float inb=step(0.,ht.x)*step(ht.x,1.)*step(0.,ht.y)*step(ht.y,1.);hm=max(hm,texture2D(T4,clamp(ht,0.,1.)).r*inb*hw);hw*=.8;}
-   hm*=hv*(.55+.9*hs(floor(gl_FragCoord.xy)+floor(t*24.)+7.));
-   o=mix(o,o*.2,clamp(hm,0.,1.)*.38);
    gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
@@ -626,30 +622,25 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.activeTexture(gl.TEXTURE0);
      gl.uniform1i(U("T2"),1);gl.uniform2f(U("I2"),c.width,c.height);n2=1};
    img2.src=A+"fotos/home-bn.webp";
-   const t3=gl.createTexture();const img3=new Image();img3.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=img3.width;c.height=img3.height;
-     x.filter="grayscale(1) contrast(1.1)";x.drawImage(img3,0,0);
-     gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t3);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
-     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.activeTexture(gl.TEXTURE0);
-     gl.uniform2f(U("I3"),c.width,c.height)};
-   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128]));gl.uniform1i(U("T3"),2);gl.uniform2f(U("I3"),1,1);gl.activeTexture(gl.TEXTURE0);
+   /* vídeo horitzontal (assets/fotos/home-video.mp4, o .webm si el navegador no llegeix mp4): cada fotograma passa a la textura del mig */
+   const t3=gl.createTexture(),hv=document.createElement("video");let hvOk=false;
+   Object.assign(hv,{muted:true,loop:true,playsInline:true,preload:"auto"});hv.setAttribute("muted","");hv.setAttribute("playsinline","");
+   hv.addEventListener("loadeddata",()=>{hvOk=true;gl.uniform2f(U("I3"),hv.videoWidth,hv.videoHeight)});
+   const upV=()=>{if(!hvOk||hv.readyState<2)return;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t3);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+     try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,hv)}catch(e){}gl.activeTexture(gl.TEXTURE0)};
+   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t3);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0]));gl.uniform1i(U("T3"),2);gl.uniform2f(U("I3"),1,1);gl.activeTexture(gl.TEXTURE0);
    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0]));gl.uniform1i(U("T2"),1);gl.uniform2f(U("I2"),1,1);gl.activeTexture(gl.TEXTURE0);
-   const t4=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t4);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0]));gl.uniform1i(U("T4"),3);gl.uniform2f(U("I4"),1,1);gl.activeTexture(gl.TEXTURE0);
-   const img4=new Image();img4.onload=()=>{gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t4);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
-     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img4);gl.activeTexture(gl.TEXTURE0);gl.uniform2f(U("I4"),img4.width,img4.height)};
-   img4.src=A+"fotos/home-cavall.webp";
    const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
      x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
-     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw)};
+     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw);hv.src=A+"fotos/home-video."+(hv.canPlayType('video/mp4; codecs="avc1.4D401F"')?"mp4":"webm");if(!reduce)hv.play().catch(()=>{})};
    img.src=A+"fotos/home-bn2.webp";
    addEventListener("resize",()=>ready&&fit());
    const PT=new Float32Array(30),uP=U("P");let pi=0,lpx=-1,lpy=-1;
    addEventListener("pointermove",e=>{const x=e.clientX/innerWidth,y=1-e.clientY/innerHeight;if(Math.hypot((x-lpx)*innerWidth,(y-lpy)*innerHeight)<14)return;lpx=x;lpy=y;
      PT[pi*3]=x;PT[pi*3+1]=y;PT[pi*3+2]=1;pi=(pi+1)%10},{passive:true});
    const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
-   let lastF=0;function draw(now){requestAnimationFrame(draw);if($("#v-inici").hidden||document.hidden||now-lastF<32)return;lastF=now;
+   let lastF=0;function draw(now){requestAnimationFrame(draw);const off=$("#v-inici").hidden||document.hidden;if(hv.src&&!reduce){if(off&&!hv.paused)hv.pause();else if(!off&&hv.paused)hv.play().catch(()=>{})}if(off||now-lastF<32)return;lastF=now;upV();
      const t=(now-t0)/1000;for(let i=2;i<30;i+=3)PT[i]*=.88;gl.uniform3fv(uP,PT);
      gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uM,mx,my);gl.uniform1f(ut,reduce?0:t);gl.uniform1f(ua,reduce?0:1-ease(t/3.5));gl.uniform1f(uh,heat);
      gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
