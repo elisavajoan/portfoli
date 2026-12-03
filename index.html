@@ -553,7 +553,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
   float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<3;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
   vec2 cov(vec2 uv,vec2 S,float ar){float ia=S.x/S.y;vec2 c=uv-.5;if(ar>ia)c.y*=ia/ar;else c.x*=ar/ia;return c;}
   float smp(sampler2D X,vec2 st,float sh){return (texture2D(X,st+vec2(sh,0)).r+texture2D(X,st).r+texture2D(X,st-vec2(sh,0)).r)/3.;}
-  void main(){vec2 uv=v;float ar=R.x/R.y;vec2 c=cov(uv,I,ar),c2=cov(uv,I2,ar),c3;float s3=.72;c3=(uv-vec2(.5,.5))*vec2(ar,1.)/vec2(I3.x/I3.y*s3,s3);
+  void main(){vec2 uv=v;float ar=R.x/R.y;vec2 c=cov(uv,I,ar),c2=cov(uv,I2,ar),c3;c3=cov(uv,I3,ar);
    vec2 q=(uv-.5)*vec2(ar,1.)*1.2;
    vec2 w1=vec2(fb(q+t*.06),fb(q+vec2(5.2,1.3)-t*.05));
    vec2 w2=vec2(fb(q+3.*w1+vec2(1.7,9.2)+t*.08),fb(q+3.*w1+vec2(8.3,2.8)-t*.07));
@@ -564,7 +564,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec2 st=(c+off)*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    vec2 st2=(c2+off*1.3)*(1.-a*.25)+.5;st2=abs(mod(st2+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
-   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=smoothstep(0.,.08,st3.x)*smoothstep(1.,.92,st3.x)*smoothstep(0.,.1,st3.y)*smoothstep(1.,.9,st3.y);st3=clamp(st3,0.,1.);
+   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=1.;/* el vídeo ocupa tota la pantalla */st3=abs(mod(st3+1.,2.)-1.);
    float lA=smp(T,st,sh),lB=smp(T2,st2,sh),lC=smp(T3,st3,sh);
    /* filaments de fum que bateguen per sota de les fotos: amb el seu propi mapa de degradat vermell-negre, només es veuen, suaus, a les zones fosques */
    vec2 fc=vec2(.5+.12*sin(t*.23),.5+.1*cos(t*.19)),fp=(uv-fc)*vec2(ar,1.);float fd=dot(fp,fp);
