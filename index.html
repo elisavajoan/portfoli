@@ -640,7 +640,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec3 o=mix(mix(cA,mid,smoothstep(0.,.5,wb)),mix(mid,cB,.85),smoothstep(.5,1.,wb));
    o=mix(o,mix(min(o,cC*1.15),cC,.35),au2*.2*m3);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
-   o=mix(o,K0,s0*.6);
+   o=mix(o,K0,smoothstep(.04,.5,s0)*.95);
    gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
