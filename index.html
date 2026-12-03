@@ -117,7 +117,8 @@ html body :is(h1,h2,h3,.big,button,.btn,.nav .links a,.card .name){font-weight:7
 /* mode nit */
 .vt-theme::view-transition-old(root),.vt-theme::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
 .vt-theme *{transition:none!important}
-.nav .moon{width:48px;display:grid;place-items:center;padding:0;cursor:pointer}
+.nav .moon{width:62px;display:grid;place-items:center;padding:0;cursor:pointer}
+@media (max-width:420px){.nav .moon{width:48px}}
 .nav .moon i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);display:block;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 html[data-theme=dark] .nav .moon i{transform:rotate(180deg)}
 html[data-theme=dark]{--bg:#0b0b0b;--or:#f2f2f2;--soft:#1e1e1e;color-scheme:dark}
