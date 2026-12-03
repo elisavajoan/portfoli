@@ -79,7 +79,7 @@ a{color:inherit}
 body.on-home .nav{opacity:0;pointer-events:none;visibility:hidden}
 .nav{transition:bottom .8s cubic-bezier(.65,0,.25,1),gap .55s cubic-bezier(.3,1.4,.5,1),opacity .6s ease,visibility 0s}
 body.on-home #v-inici,body.on-home #v-inici .hi{cursor:pointer}
-.press{position:absolute;left:50%;bottom:max(30px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;margin:0;font-size:11px!important;letter-spacing:.08em;color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;animation:pfade .8s 2.8s ease forwards,blink 1.1s 3.6s steps(1,end) infinite}
+.press{position:absolute;left:50%;bottom:calc(max(30px,env(safe-area-inset-bottom,0px)) + 7svh);transform:translateX(-50%);z-index:3;margin:0;font-size:14px!important;letter-spacing:.08em;color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;animation:pfade .8s 2.8s ease forwards,blink 2.2s 3.6s steps(1,end) infinite}
 @keyframes blink{0%{opacity:1}50%{opacity:0}}@keyframes pfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.press{animation:none;opacity:1}}
 /* contacte */
