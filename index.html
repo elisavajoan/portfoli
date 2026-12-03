@@ -638,7 +638,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    float wb=clamp(smoothstep(.3,.7,fr)+au*.6,0.,1.);
    vec3 mid=1.-(1.-cA)*(1.-cB);
    vec3 o=mix(mix(cA,mid,smoothstep(0.,.5,wb)),mix(mid,cB,.85),smoothstep(.5,1.,wb));
-   o=mix(o,mix(min(o,cC*1.15),cC,.55),au2*.92*m3);
+   o=mix(o,mix(min(o,cC*1.15),cC,.35),au2*.2*m3);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
    float dk=1.-smoothstep(.12,.6,dot(o,vec3(.299,.587,.114)));o=mix(o,mix(K0,vec3(.82,1.,.04),s0),s0*dk*.75);
    gl_FragColor=vec4(o,1.);}`;
