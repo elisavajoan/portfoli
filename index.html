@@ -547,7 +547,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
 {const cv=$("#fluid"),box=$("#intro"),gl=cv&&(cv.getContext("webgl",{premultipliedAlpha:false,antialias:false})||cv.getContext("experimental-webgl"));
  if(gl){
   const vs="attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
-  const fs=`precision highp float;varying vec2 v;uniform sampler2D T,T2,T3;uniform vec2 R,I,I2,I3,M;uniform vec3 P[10];uniform float t,a,h;
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D T,T2,T3,T4;uniform vec2 R,I,I2,I3,I4,M;uniform vec3 P[10];uniform float t,a,h;
   float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
   float fb(vec2 p){float s=0.,w=.5;for(int k=0;k<3;k++){s+=w*n(p);p=p*2.03+vec2(1.7,9.2);w*=.5;}return s;}
@@ -596,6 +596,13 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    o=mix(o,min(o,cC*1.15),au2*.9*m3);
    o=mix(o,cC,smoothstep(.1,.8,d)*m3)+d*.05;
    float dk=1.-smoothstep(.12,.6,dot(o,vec3(.299,.587,.114)));o=mix(o,mix(K0,RD,s0),s0*dk*.75);
+   /* aura d'un cavall que travessa la pantalla al galop i deixa una estela granulada; molt suau */
+   float hf=fract(max(t-3.,0.)/22.),hx=mix(-.4,1.4,hf/.62),hv=hf<.62?sin(3.1416*hf/.62):0.;
+   vec2 hc=vec2(hx,.42+.012*sin(t*6.5)),hp=(uv-hc)*vec2(ar,1.)/.46;float hAR=I4.x/I4.y,hm=0.,hw=1.;
+   for(int k=0;k<10;k++){vec2 ht=vec2(hp.x/hAR+.5+float(k)*.035,hp.y+.5+(n(vec2(hp.y*30.,float(k)))-.5)*.012*float(k));
+     float inb=step(0.,ht.x)*step(ht.x,1.)*step(0.,ht.y)*step(ht.y,1.);hm=max(hm,texture2D(T4,clamp(ht,0.,1.)).r*inb*hw);hw*=.8;}
+   hm*=hv*(.55+.9*hs(floor(gl_FragCoord.xy)+floor(t*24.)+7.));
+   o=mix(o,o*.2,clamp(hm,0.,1.)*.38);
    gl_FragColor=vec4(o,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
@@ -624,6 +631,11 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
      gl.uniform2f(U("I3"),c.width,c.height)};
    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128]));gl.uniform1i(U("T3"),2);gl.uniform2f(U("I3"),1,1);gl.activeTexture(gl.TEXTURE0);
    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0]));gl.uniform1i(U("T2"),1);gl.uniform2f(U("I2"),1,1);gl.activeTexture(gl.TEXTURE0);
+   const t4=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t4);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0]));gl.uniform1i(U("T4"),3);gl.uniform2f(U("I4"),1,1);gl.activeTexture(gl.TEXTURE0);
+   const img4=new Image();img4.onload=()=>{gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t4);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img4);gl.activeTexture(gl.TEXTURE0);gl.uniform2f(U("I4"),img4.width,img4.height)};
+   img4.src=A+"fotos/home-cavall.webp";
    const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
      x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
