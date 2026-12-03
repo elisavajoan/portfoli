@@ -115,7 +115,7 @@ body.viewing .logo{z-index:70;opacity:1!important;pointer-events:auto}
 html body :is(h1,h2,h3,.big,button,.btn,.nav .links a,.card .name){font-weight:700!important;font-style:italic!important}
 
 /* mode nit */
-.vt-theme::view-transition-old(root),.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.vt-theme::view-transition-old(root),.vt-theme::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
 .vt-theme *{transition:none!important}
 .nav .moon{width:48px;display:grid;place-items:center;padding:0;cursor:pointer}
 .nav .moon i{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);display:block;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
@@ -449,10 +449,7 @@ function layoutGuides(anim){const pg=$("#pguides");if(!pg||cur==="inici"||!cur)r
  tb.addEventListener("click",()=>{const R=document.documentElement,d=R.dataset.theme!=="dark";
   const apply=()=>{if(d)R.dataset.theme="dark";else delete R.dataset.theme;try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}sync()};
   if(!document.startViewTransition||reduce){apply();return}
-  const b=tb.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  R.classList.add("vt-theme");const t=document.startViewTransition(apply);
-  t.ready.then(()=>R.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:900,easing:"cubic-bezier(.7,0,.2,1)",pseudoElement:"::view-transition-new(root)"}));
-  t.finished.finally(()=>R.classList.remove("vt-theme"))})}
+  R.classList.add("vt-theme");document.startViewTransition(apply).finished.finally(()=>R.classList.remove("vt-theme"))})}
 addEventListener("resize",()=>layoutGuides(false));addEventListener("load",()=>layoutGuides(false));
 /* el logo gran vola i s'encongeix fins al header */
 function flyLogo(big,r){const hd=document.querySelector(".logo svg"),to=hd.getBoundingClientRect(),c=big.cloneNode(true);
