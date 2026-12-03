@@ -570,12 +570,12 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec2 bc=vec2(.5+.3*sin(t*.21)+.1*sin(t*.57),.5+.26*cos(t*.17)+.08*sin(t*.43));
    float au=1.-smoothstep(.05,.62,length((uv-bc)*vec2(ar,1.))+(fb(q*1.6+w1*2.+t*.12)-.5)*.45);
    vec3 p3=fract(vec3(floor(gl_FragCoord.xy).xyx+floor(t*24.)*vec3(17.3,31.7,5.9))*.1031);p3+=dot(p3,p3.yzx+33.33);float g=(fract((p3.x+p3.y)*p3.z)-.5)*.17;
-   /* cada foto amb el seu mapa de degradat: passadís negre-taronja, caputxa taronja-negre (invertit), retrat sempre negre-blanc */
+   /* cada foto amb el seu mapa de degradat: passadís negre-taronja, caputxa vermell-negre (invertit), retrat sempre negre-blanc */
    vec3 K0=vec3(.055,.047,.043),OR=vec3(.945,.408,.165),WH=vec3(.96,.955,.95),RD=vec3(.86,.09,.07),BL=vec3(.06,.31,1.);
    /* els dos degradats van i tornen cap a blanc i negre en oposició: quan un és blanc i negre, l'altre és taronja */
    float kA=smoothstep(-.6,.6,sin(t*.32)),kB=smoothstep(-.6,.6,-sin(t*.32));
    vec3 cA=mix(K0,mix(OR,WH,kA),smoothstep(0.,1.,clamp(lA+g,0.,1.)));
-   vec3 cB=mix(mix(OR,WH,kB),K0,smoothstep(0.,1.,clamp(lB+g,0.,1.)));
+   vec3 cB=mix(mix(RD,WH,kB),K0,smoothstep(0.,1.,clamp(lB+g,0.,1.)));
    vec3 cC=mix(K0,WH,smoothstep(0.,1.,clamp(lC+g,0.,1.)));
    vec2 bc2=vec2(.5+.34*cos(t*.15+2.)+.08*sin(t*.5),.5+.28*sin(t*.12+1.)+.07*cos(t*.37));
    float au2=1.-smoothstep(.05,.55,length((uv-bc2)*vec2(ar,1.))+(fb(q*1.4-w2*2.+t*.1)-.5)*.45);
