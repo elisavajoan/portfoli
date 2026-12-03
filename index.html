@@ -603,7 +603,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    vec2 st=(c+off)*(1.-a*.25)+.5;st=abs(mod(st+1.,2.)-1.);
    vec2 st2=(c2+off*1.3)*(1.-a*.25)+.5;st2=abs(mod(st2+1.,2.)-1.);
    float sh=.002+a*.02+d*.02;
-   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=1.;/* el vídeo ocupa tota la pantalla */st3=abs(mod(st3+1.,2.)-1.);
+   vec2 st3=(c3+off*.8)*(1.-a*.25)+.5;float m3=0.;/* capa de vídeo desactivada */st3=abs(mod(st3+1.,2.)-1.);
    float lA=smp(T,st,sh),lB=smp(T2,st2,sh),lC=smp(T3,st3,sh);
    /* filaments de fum que bateguen per sota de les fotos: amb el seu propi mapa de degradat groc fluorescent-negre, només es veuen, suaus, a les zones fosques */
    vec2 fc=vec2(.5+.12*sin(t*.23),.5+.1*cos(t*.19)),fp=(uv-fc)*vec2(ar,1.);float fd=dot(fp,fp);
@@ -672,7 +672,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1200;c.height=Math.round(1200*img.height/img.width);
      x.filter="blur(1px) grayscale(1) contrast(1.1)";x.drawImage(img,0,0,c.width,c.height);
      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.uniform2f(uI,c.width,c.height);
-     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw);hv.src=A+"fotos/home-ocells-lent."+(hv.canPlayType('video/mp4; codecs="avc1.4D401F"')?"mp4":"webm");if(!reduce)hv.play().catch(()=>{})};
+     ready=true;fit();t0=performance.now();cv.classList.add("on");requestAnimationFrame(draw);/* sense vídeo de fons */};
    img.src=A+"fotos/home-bn2.webp";
    addEventListener("resize",()=>ready&&fit());
    const PT=new Float32Array(30),uP=U("P");let pi=0,lpx=-1,lpy=-1;
