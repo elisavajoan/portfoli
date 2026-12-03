@@ -75,6 +75,13 @@ a{color:inherit}
 .grid .card[hidden]{display:none}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .card .name{bottom:12px;font-size:11px}}
 
+/* home: sense menú; un clic a la pantalla entra a la web */
+body.on-home .nav{opacity:0;pointer-events:none;visibility:hidden}
+.nav{transition:bottom .8s cubic-bezier(.65,0,.25,1),gap .55s cubic-bezier(.3,1.4,.5,1),opacity .6s ease,visibility 0s}
+body.on-home #v-inici,body.on-home #v-inici .hi{cursor:pointer}
+.press{position:absolute;left:50%;bottom:max(30px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;margin:0;font-size:11px!important;letter-spacing:.08em;color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;animation:pfade .8s 2.8s ease forwards,blink 1.1s 3.6s steps(1,end) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}@keyframes pfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.press{animation:none;opacity:1}}
 /* contacte */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cgrid{display:grid;margin:0 calc(var(--gut) - var(--in));grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -328,6 +335,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 <path fill="none" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke="var(--bg,#000)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.000728985 0.000779403 L 256.990902 256.984595 L 320.514904 256.984595 L 229.074104 210.787453 C 213.677662 203.085324 205.01814 197.313612 200.203821 192.499293 C 181.915661 174.211133 172.290931 130.901801 136.67982 2.888589 C 110.689531 -90.470904 69.3028 -153.033605 -14.435871 -180.946495 L -13.47457 -183.834305 C 77.96623 -166.511353 161.7049 -110.681665 283.942492 11.548111 L 287.791602 7.702908 C 160.743599 -119.349002 58.716769 -193.455127 -61.598221 -193.455127 C -84.7007 -193.455127 -107.795364 -188.644716 -124.160922 -183.834305 L -90.468505 -143.412782 C -80.847682 -159.770525 -66.408633 -179.023893 -38.49965 -179.023893 C 13.480927 -179.023893 58.716769 -120.310303 83.745757 -46.196363 C 102.030009 8.660301 119.352961 77.00253 135.714611 128.013991 L 3.852289 -3.848331 C -75.072062 -82.77659 -128.967426 -132.822843 -183.835813 -174.209574 L -187.681016 -169.395255 C -133.781745 -128.969825 -78.921173 -78.923572 -0.000728985 0.000779403 Z M -0.000728985 0.000779403 " transform="matrix(0.999622, 0, 0, -0.999622, 1961.586666, 764.840623)"/>
 </svg>
       <p class="home-line">dissenyador gràfic a barcelona.</p>
+      <p class="press mono-up" aria-hidden="true">press to show</p>
     </div>
   </div>
 
@@ -526,6 +534,10 @@ document.querySelectorAll("video").forEach(v=>io.observe(v));
 {const f=$("#cform");if(f)f.addEventListener("submit",e=>{e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f),g=k=>(d.get(k)||"").toString().trim();
   const body=[`Nom: ${g("nom")}`,g("empresa")&&`Projecte o empresa: ${g("empresa")}`,`Tipus: ${g("tipus")}`,`Pressupost: ${g("pressupost")}`,`Correu: ${g("correu")}`,`Telèfon: ${g("telefon")}`,"",g("missatge")].filter(x=>x!==""&&x!==false).join("\n");
   location.href="mailto:graciesstudio@gmail.com?subject="+encodeURIComponent(`Nou projecte: ${g("tipus")} · ${g("nom")}`)+"&body="+encodeURIComponent(body)})}
+/* home: clic, toc o tecla per entrar a la web */
+{const enter=()=>{if(cur==="inici")location.hash="#arxiu"};
+ $("#v-inici").addEventListener("click",enter);
+ addEventListener("keydown",e=>{if(cur==="inici"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();enter()}})}
 /* visor */
 let gal=[],gi=0,atm=0,rtok=0,vh=false;
 /* carrusel automàtic: cada imatge 3,5 s, els vídeos 8 s */
