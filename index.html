@@ -165,11 +165,14 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .nav .dot{width:10px;height:10px;border-radius:50%;background:currentColor;display:block}
 .nav .star{overflow:hidden;transition:width .55s cubic-bezier(.3,1.4,.5,1),margin .55s cubic-bezier(.3,1.4,.5,1),opacity .35s ease,transform .55s cubic-bezier(.3,1.4,.5,1)}
 .nav .star .dot{transition:transform .5s .1s cubic-bezier(.3,1.6,.5,1)}
-body.on-home .nav .star{width:0!important;margin-right:-6px;opacity:0;transform:scale(.3);pointer-events:none}
+body.on-home .nav .star{width:0!important;margin:0;opacity:0;transform:scale(.3);pointer-events:none}
 body.on-home .nav .star .dot{transform:scale(0)}
+.nav{transition:bottom .8s cubic-bezier(.65,0,.25,1),gap .55s cubic-bezier(.3,1.4,.5,1)}
+body.on-home .nav{gap:0;bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 7svh)}
+.nav .moon{-webkit-appearance:none;appearance:none;min-width:0;border:0}
 .nav .moon{overflow:hidden;transition:width .55s cubic-bezier(.3,1.4,.5,1),margin .55s cubic-bezier(.3,1.4,.5,1),opacity .35s ease,transform .55s cubic-bezier(.3,1.4,.5,1)}
 .nav .moon i{transition:transform .5s .1s cubic-bezier(.3,1.6,.5,1)}
-body.on-home .nav .moon{width:0!important;margin-left:-6px;opacity:0;transform:scale(.3);pointer-events:none;border:0}
+body.on-home .nav .moon{width:0!important;margin:0;opacity:0;transform:scale(.3);pointer-events:none;border:0}
 body.on-home .nav .moon i{transform:scale(0)}
 /* botons sense radi */
 .card,.grid .card,.disc .pic{border-radius:0!important}
