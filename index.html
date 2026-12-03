@@ -76,6 +76,7 @@ a{color:inherit}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid .card .name{bottom:12px;font-size:11px}}
 
 /* contacte */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cgrid{display:grid;margin:0 calc(var(--gut) - var(--in));grid-template-columns:repeat(2,minmax(0,1fr))}
 .gcell{padding:var(--in);min-width:0}
 .clink{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(var(--in) + 4px);padding-bottom:calc(var(--in) + 4px);text-decoration:none;color:var(--or);font-size:clamp(14px,1.3vw,18px)!important;font-family:var(--mono)!important;font-weight:400!important;text-transform:uppercase!important;transition:background .2s,color .2s}
@@ -349,9 +350,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
   </div>
 
   <div class="view" id="v-contacte" data-view="contacte" hidden>
-    <section class="contact">
-      <h1 class="disp big">Contacte</h1>
-    </section>
+    <h1 class="sr">contacte</h1>
     <div class="cgrid clinks">
       <a class="gcell clink mono-up" href="mailto:graciesstudio@gmail.com"><span>graciesstudio@gmail.com</span><i aria-hidden="true">↗</i></a>
       <a class="gcell clink mono-up" href="https://www.instagram.com/gracies______gracies/" target="_blank" rel="noopener"><span>instagram</span><i aria-hidden="true">↗</i></a>
