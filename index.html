@@ -639,7 +639,7 @@ addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape"
    /* cada foto s'inverteix lentament i lineal (cicle de ~2 min), en un moment diferent i per taques líquides, així mai queda tota la pantalla grisa */
    float iA=smoothstep(.3,.7,abs(fract(t*.008)*2.-1.)+(fb(q*1.5+w2*1.2+t*.05)-.5)*.9);
    float iB=smoothstep(.3,.7,abs(fract(t*.008+.5)*2.-1.)+(fb(q*1.3-w1*1.1+vec2(4.1,2.7)-t*.04)-.5)*.9);
-   vec3 LM=vec3(.82,1.,.04);vec3 cA=mix(mix(K0,WH,sA),mix(LM,WH,sA),iA);
+   vec3 LM=RD;/* degradat vermell-blanc */vec3 cA=mix(mix(K0,WH,sA),mix(LM,WH,sA),iA);
    vec3 cB=mix(mix(WH,K0,sB),mix(LM,WH,sB),iB);
    /* vídeo del mig: mateix blanc i negre i la mateixa inversió per taques, amb un altre desfasament */
    float sC=smoothstep(0.,1.,clamp(lC+g,0.,1.));
