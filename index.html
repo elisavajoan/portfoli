@@ -308,9 +308,9 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 .viewer .info .desc{max-width:60ch;max-height:none;overflow:visible}
 .viewer .stage{position:static!important;aspect-ratio:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;align-self:stretch!important}
 .viewer .stage,.viewer .info{width:100%!important;max-width:none!important;margin:0!important}
-.viewer .vr{position:relative;width:100%;display:grid;grid-template-columns:fit-content(58%) minmax(0,1fr);gap:56px;align-items:center;padding:56px 28px}
-.viewer .vr.alt{grid-template-columns:minmax(0,1fr) fit-content(58%)}
-.viewer .vr.alt .vf{order:2}
+.viewer .vr{position:relative;width:100%;display:grid;grid-template-columns:fit-content(58%) 1px minmax(0,1fr);gap:0 28px;align-items:center;padding:56px 28px}
+.viewer .vr.alt{grid-template-columns:minmax(0,1fr) 1px fit-content(58%)}
+.viewer .vr .vf{order:1}.viewer .vr .gl.m{order:2}.viewer .vr .vn{order:3}.viewer .vr.alt .vn{order:1}.viewer .vr.alt .vf{order:3}
 .viewer .vf{margin:0;display:flex;justify-content:flex-start;width:100%;justify-self:stretch}.viewer .vr.alt .vf{justify-content:flex-end}
 .viewer .stage img,.viewer .stage video{position:static!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:82svh!important;object-fit:contain;display:block}
 .viewer .vn{display:grid;gap:14px;max-width:44ch}.viewer .vr.alt .vn{justify-self:end;text-align:left}
@@ -321,7 +321,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 .viewer .vr .gl{position:absolute;background:currentColor;opacity:.35;pointer-events:none;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
 .viewer .vr .gl.t{left:calc(var(--gut)*-1);right:calc(var(--gut)*-1);top:0;height:1px;transform:scaleX(0);transform-origin:left}
 .viewer .vr.alt .gl.t{transform-origin:right}
-.viewer .vr .gl.m{top:0;bottom:0;width:1px;left:var(--mx,58%);transform:scaleY(0);transform-origin:top;transition-delay:.25s}
+.viewer .vr .gl.m{position:relative;align-self:stretch;margin:-56px 0;width:1px;transform:scaleY(0);transform-origin:top;transition-delay:.25s}
 
 .viewer .vr .gl.l,.viewer .vr .gl.r{top:0;bottom:0;width:1px;transform:scaleY(0);transform-origin:bottom;transition-delay:.15s}
 .viewer .vr .gl.l{left:-1px}.viewer .vr .gl.r{right:-1px}
@@ -596,15 +596,12 @@ let vio=null,vp=null;
 function render(){const st=$("#vstage"),vw=$("#viewer"),n=(vp&&vp.n)||[];vw.scrollTop=0;if(vio)vio.disconnect();
   st.innerHTML=gal.map((f,k)=>{const x=n[k]||{},t=x.t||VN_T[k%VN_T.length],d=x.d||VN_D[k%VN_D.length];
     return `<div class="vr${k%2?" alt":""}"><i class="gl t"></i><i class="gl m"></i><i class="gl l"></i><i class="gl r"></i><figure class="vf">${isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture></video>`:`<img src="${A+f}.webp" alt="" ${k>1?'loading="lazy"':''} decoding="async">`}</figure><div class="vn"><small>${String(k+1).padStart(2,"0")} / ${String(gal.length).padStart(2,"0")}</small><b>${t}</b><p>${d}</p></div></div>`}).join("");
-  requestAnimationFrame(placeM);setTimeout(placeM,600);setTimeout(placeM,1500);
   if(reduce||!("IntersectionObserver" in window)){st.querySelectorAll(".vr").forEach(x=>x.classList.add("in"));return}
-  vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");vio.unobserve(en.target);placeM()}}),{root:vw,rootMargin:"0px 0px -15% 0px",threshold:.12});
+  vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");vio.unobserve(en.target)}}),{root:vw,rootMargin:"0px 0px -15% 0px",threshold:.12});
   st.querySelectorAll(".vr").forEach(x=>vio.observe(x))}
-/* la línia vertical del mig va enganxada a la foto (a mig camí del buit), sigui ampla o vertical */
-function placeM(){document.querySelectorAll("#vstage .vr").forEach(r=>{const f=r.querySelector(".vf>*");if(!f)return;const l=f.offsetLeft,w=f.offsetWidth;if(!w)return;/* offset* no es veu afectat per la transformació de l'animació */
-  r.style.setProperty("--mx",(r.classList.contains("alt")?l-28:l+w+28)+"px")})}
-addEventListener("resize",()=>{if(!$("#viewer").hidden)placeM()});
-$("#vstage").addEventListener("load",placeM,true);$("#vstage").addEventListener("loadedmetadata",placeM,true);
+/* si es salta de cop (barra, tecla Fi), les peces que queden per sobre també apareixen */
+{let rq=0;$("#viewer").addEventListener("scroll",()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const lim=innerHeight*.85;document.querySelectorAll("#vstage .vr:not(.in)").forEach(r=>{if(r.getBoundingClientRect().top<lim){r.classList.add("in");vio&&vio.unobserve(r)}})})},{passive:true})}
+
 function auto(){}
 function openViewer(i){const p=PROJECTS[i];vp=p;gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("viewing");auto();$("#vclose").focus();if(!vh){try{history.pushState({viewer:1},"");vh=true}catch(e){}}}
 function closeViewer(){clearTimeout(atm);rtok++;if(vio)vio.disconnect();document.body.classList.remove("viewing");$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow="";if(vh){vh=false;history.back()}}
