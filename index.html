@@ -128,7 +128,6 @@ body.on-home #v-inici,body.on-home #v-inici .hi{cursor:pointer}
 .viewer .info{display:grid;gap:14px;align-content:center;min-height:0;max-height:100%}
 .viewer .info h2{font-size:clamp(28px,3vw,40px);font-weight:300;line-height:1.05;margin:0}
 body.viewing .logo{z-index:70;opacity:1!important}
-#vprev,#vnext{width:46px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-style:normal!important;line-height:1;cursor:pointer;transition:opacity .2s}#vprev:hover,#vnext:hover{opacity:.7}
 .viewer .stage .s-in.bk{animation-name:slinb}.viewer .stage .s-out.bk{animation-name:sloutb}
 @keyframes slinb{from{clip-path:inset(0 100% 0 0);transform:translateX(-12%) scale(1.08)}to{clip-path:inset(0);transform:none}}
 @keyframes sloutb{from{transform:none;filter:brightness(1)}to{transform:translateX(18%) scale(.96);filter:brightness(.6)}}
@@ -299,6 +298,18 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
   .cur.c-down::after{transform:scale(.3)}
 }
 @media not ((hover:hover) and (pointer:fine)){.cur{display:none}}
+/* visor amb scroll */
+.viewer{display:block!important;overflow-y:auto!important;padding:0 var(--gut) calc(env(safe-area-inset-bottom,0px) + 60px)!important}
+.viewer[hidden]{display:none!important}
+.viewer .top{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 18px;pointer-events:none}.viewer .top>*{pointer-events:auto}
+.viewer .body{display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:48px!important;align-items:start!important;min-height:0}
+.viewer .stage{position:static!important;aspect-ratio:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:20px;align-self:start!important}
+.viewer .stage .vf{margin:0;opacity:0;transform:translateY(60px) scale(.97);clip-path:inset(12% 0 0 0);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),clip-path 1.1s cubic-bezier(.2,.8,.2,1)}
+.viewer .stage .vf.in{opacity:1;transform:none;clip-path:inset(0)}
+.viewer .stage img,.viewer .stage video{position:static!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;display:block}
+.viewer .info{position:sticky;top:110px;align-content:start!important;max-height:calc(100svh - 140px)!important}
+@media (max-width:860px){.viewer .body{grid-template-columns:1fr!important;gap:28px!important}.viewer .info{position:static;max-height:none!important;order:-1}.viewer .stage{gap:12px}}
+@media (prefers-reduced-motion:reduce){.viewer .stage .vf{opacity:1;transform:none;clip-path:none;transition:none}}
 </style>
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
@@ -399,7 +410,6 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="top"><span></span><button class="btn mono-up" id="vclose">Tancar</button></div>
   <div class="body"><div class="stage" id="vstage"></div><div class="info"><h2 class="disp" id="vt"></h2><p class="desc" id="vdesc"></p></div></div>
-  <div class="ctl mono-up"><button class="btn" id="vprev" aria-label="Anterior">←</button><span id="vcount"></span><button class="btn" id="vnext" aria-label="Següent">→</button></div>
 </div>
 
 <script>
@@ -544,23 +554,23 @@ document.querySelectorAll("video").forEach(v=>io.observe(v));
 /* visor */
 let gal=[],gi=0,atm=0,rtok=0,vh=false;
 /* carrusel automàtic: cada imatge 3,5 s, els vídeos 8 s */
-function auto(){clearTimeout(atm);if(gal.length<2||$("#viewer").hidden)return;atm=setTimeout(()=>{gi=(gi+1)%gal.length;render(1);auto()},isV(gal[gi])?8000:3500)}
 addEventListener("hashchange",()=>{if(!$("#viewer").hidden){vh=false;closeViewer()}});
 addEventListener("popstate",()=>{if(vh){vh=false;if(!$("#viewer").hidden)closeViewer()}});
 /* amb el visor obert, el logo tanca el visor i canvia d'apartat sense deixar un pas de més a l'historial */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||!vh||$("#viewer").hidden||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();if(a.hash===location.hash)closeViewer();else{vh=false;closeViewer();location.replace(a.href)}});
-function render(slide){const f=gal[gi],st=$("#vstage"),tok=++rtok;
-  $("#vcount").textContent=gal.length>1?`${gi+1} / ${gal.length}`:"";$("#vprev").hidden=$("#vnext").hidden=gal.length<2;
-  if(!f){st.innerHTML="";return}
-  const el=document.createRange().createContextualFragment(isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture onclick="this.paused?this.play():this.pause()"></video>`:`<img src="${A+f}.webp" alt="">`).firstElementChild;
-  const old=[...st.children],go=()=>{if(tok!==rtok)return;if(slide&&old.length&&!reduce){old.forEach(o=>{o.classList.add("s-out");o.classList.toggle("bk",slide<0);setTimeout(()=>o.remove(),1100)});el.classList.add("s-in");el.classList.toggle("bk",slide<0)}else old.forEach(o=>o.remove());st.appendChild(el)};
-  if(slide&&el.tagName==="IMG"&&el.decode)el.decode().catch(()=>{}).finally(go);else go();
-  {const nx=gal[(gi+1)%gal.length];if(nx&&!isV(nx))new Image().src=A+nx+".webp"}}
+/* visor amb scroll: totes les peces una sota l'altra i apareixen animades quan entren a la pantalla */
+let vio=null;
+function render(){const st=$("#vstage"),vw=$("#viewer");vw.scrollTop=0;if(vio)vio.disconnect();
+  st.innerHTML=gal.map((f,k)=>`<figure class="vf${k?"":" in"}">${isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture></video>`:`<img src="${A+f}.webp" alt="" ${k>1?'loading="lazy"':''} decoding="async">`}</figure>`).join("");
+  if(reduce||!("IntersectionObserver" in window)){st.querySelectorAll(".vf").forEach(x=>x.classList.add("in"));return}
+  vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");vio.unobserve(en.target)}}),{root:vw,rootMargin:"0px 0px -12% 0px",threshold:.08});
+  st.querySelectorAll(".vf:not(.in)").forEach(x=>vio.observe(x))}
+function auto(){}
 function openViewer(i){const p=PROJECTS[i];gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("viewing");auto();$("#vclose").focus();if(!vh){try{history.pushState({viewer:1},"");vh=true}catch(e){}}}
-function closeViewer(){clearTimeout(atm);rtok++;document.body.classList.remove("viewing");$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow="";if(vh){vh=false;history.back()}}
-$("#vclose").onclick=closeViewer;$("#vnext").onclick=()=>{gi=(gi+1)%gal.length;render(1);auto()};$("#vprev").onclick=()=>{gi=(gi-1+gal.length)%gal.length;render(-1);auto()};
-addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")$("#vnext").click();if(e.key==="ArrowLeft")$("#vprev").click()});
+function closeViewer(){clearTimeout(atm);rtok++;if(vio)vio.disconnect();document.body.classList.remove("viewing");$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow="";if(vh){vh=false;history.back()}}
+$("#vclose").onclick=closeViewer;
+addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer()});
 
 /* scrollbar propi */
 {const sb=$(".sb"),th=$(".sb-thumb");let t,drag=null;
