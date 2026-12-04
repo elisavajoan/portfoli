@@ -514,8 +514,11 @@ function layoutGuides(anim){const pg=$("#pguides");if(!pg||cur==="inici"||!cur)r
     cl.forEach((c,i)=>{if(c.l>lx+4)vL(c.l,c.t,c.b,i%2)});hL(ab(ft).b-1,0,W)}
   if(cur==="arxiu"){let ty=0;try{ty=new DOMMatrix(getComputedStyle($("#v-arxiu .grid")).transform).m42||0}catch(e){}
     const cs=[...document.querySelectorAll("#v-arxiu .grid .card:not([hidden])")].map(ab);
-    if(cs.length){const xs=[...new Set(cs.map(c=>Math.round(c.l)))].sort((a,b)=>a-b),ys=[...new Set(cs.map(c=>Math.round(c.t)))].sort((a,b)=>a-b);
-      const g=xs.length>1?(xs[1]-Math.round(cs.find(c=>Math.round(c.l)===xs[0]).r))/2:12,top=ys[0]-g,bot=Math.max(...cs.map(c=>c.b))+g;
+    if(cs.length){const gr=$("#v-arxiu .grid"),gcs=getComputedStyle(gr),cw=gcs.gridTemplateColumns.split(" ").map(parseFloat).filter(n=>n>0),cg=parseFloat(gcs.columnGap)||0;
+      /* columnes de la retícula, encara que no hi hagi projecte (filtres amb pocs resultats) */
+      let xs=[...new Set(cs.map(c=>Math.round(c.l)))].sort((a,b)=>a-b);if(cw.length>xs.length){let x=ab(gr).l+parseFloat(gcs.paddingLeft);xs=cw.map(w=>{const r=Math.round(x);x+=w+cg;return r})}
+      const ys=[...new Set(cs.map(c=>Math.round(c.t)))].sort((a,b)=>a-b);
+      const g=cw.length>1?cg/2:xs.length>1?(xs[1]-Math.round(cs.find(c=>Math.round(c.l)===xs[0]).r))/2:12,top=ys[0]-g,bot=Math.max(...cs.map(c=>c.b))+g;
       
       ys.forEach((y,i)=>{if(i)hL(y-g,0,W,i%2)});hL(top,0,W);if(Math.abs(bot-end)>3)hL(bot,0,W,1);
       xs.forEach((x,i)=>{if(i)vL(x-g,top,bot,i%2)})}}
