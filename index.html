@@ -596,9 +596,9 @@ let vio=null,vp=null;
 function render(){const st=$("#vstage"),vw=$("#viewer"),n=(vp&&vp.n)||[];vw.scrollTop=0;if(vio)vio.disconnect();
   st.innerHTML=gal.map((f,k)=>{const x=n[k]||{},t=x.t||VN_T[k%VN_T.length],d=x.d||VN_D[k%VN_D.length];
     return `<div class="vr${k%2?" alt":""}"><i class="gl t"></i><i class="gl m"></i><i class="gl l"></i><i class="gl r"></i><figure class="vf">${isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture></video>`:`<img src="${A+f}.webp" alt="" ${k>1?'loading="lazy"':''} decoding="async">`}</figure><div class="vn"><small>${String(k+1).padStart(2,"0")} / ${String(gal.length).padStart(2,"0")}</small><b>${t}</b><p>${d}</p></div></div>`}).join("");
-  requestAnimationFrame(placeM);
+  requestAnimationFrame(placeM);setTimeout(placeM,600);setTimeout(placeM,1500);
   if(reduce||!("IntersectionObserver" in window)){st.querySelectorAll(".vr").forEach(x=>x.classList.add("in"));return}
-  vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");vio.unobserve(en.target)}}),{root:vw,rootMargin:"0px 0px -15% 0px",threshold:.12});
+  vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");vio.unobserve(en.target);placeM()}}),{root:vw,rootMargin:"0px 0px -15% 0px",threshold:.12});
   st.querySelectorAll(".vr").forEach(x=>vio.observe(x))}
 /* la línia vertical del mig va enganxada a la foto (a mig camí del buit), sigui ampla o vertical */
 function placeM(){document.querySelectorAll("#vstage .vr").forEach(r=>{const f=r.querySelector(".vf>*");if(!f)return;const l=f.offsetLeft,w=f.offsetWidth;if(!w)return;/* offset* no es veu afectat per la transformació de l'animació */
