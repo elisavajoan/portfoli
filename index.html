@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>gràcies studio</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cstyle%3Ecircle{fill:%23000}@media(prefers-color-scheme:dark){circle{fill:%23fff}}%3C/style%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22/%3E%3C/svg%3E">
 <meta name="description" content="Portfoli de Joan Nolla, dissenyador gràfic a Barcelona: editorial, packaging, fotografia i motion graphic.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="gràcies studio">
 <meta property="og:description" content="Portfoli de Joan Nolla, dissenyador gràfic a Barcelona.">
 <meta property="og:locale" content="ca_ES">
+<meta property="og:url" content="https://elisavajoan.github.io/portfoli/">
+<meta property="og:image" content="https://elisavajoan.github.io/portfoli/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
 <style>
 :root{--bg:#fff;--or:#000;--soft:#efefef;--ink:var(--or);--paper:var(--bg);--accent:var(--or);--pill:var(--or);--chip:var(--soft);--gut:max(24px,env(safe-area-inset-left,0px));--r:18px;
   --display:"Archivo","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
@@ -18,7 +25,12 @@ html{background:var(--bg);scroll-behavior:smooth}
 body{background:var(--bg);color:var(--or);font:500 15px/1.45 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{all:unset;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--or);color:var(--bg)}
+:root{caret-color:var(--or)}
+/* resposta al prémer: els botons cedeixen una mica */
+:is(.btn,.send,.filters button,.nav .links a,.nav .star,.nav .moon,.clink){transition-property:transform,opacity,background-color,color;transition-duration:.16s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+:is(.btn,.send,.filters button,.nav .star,.nav .moon):active{transform:scale(.96)}
 .mono-up{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.02em}
 .disp{font-family:var(--display);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
 
@@ -87,7 +99,7 @@ body.on-home #v-inici,body.on-home #v-inici .hi{cursor:pointer}
 .cgrid{display:grid;margin:0 calc(var(--gut) - var(--in));grid-template-columns:repeat(2,minmax(0,1fr))}
 .gcell{padding:var(--in);min-width:0}
 .clink{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(var(--in) + 4px);padding-bottom:calc(var(--in) + 4px);text-decoration:none;color:var(--or);font-size:clamp(14px,1.3vw,18px)!important;font-family:var(--mono)!important;font-weight:400!important;text-transform:uppercase!important;transition:background .2s,color .2s}
-.clink i{font-style:normal;font-size:1.3em}.clink:hover{background:var(--or);color:var(--bg);opacity:1!important}
+.clink .arr{width:1.1em;height:1.1em;flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.clink:hover .arr{transform:translate(2px,-2px)}.clink:hover{background:var(--or);color:var(--bg);opacity:1!important}
 .cform .gcell{display:flex;flex-direction:column;gap:22px;color:var(--or)}
 .cform b{font-family:var(--display);font-stretch:62%;font-size:clamp(28px,3.2vw,48px);line-height:.95;letter-spacing:-.01em}
 .cform input:not([type=checkbox]),.cform select,.cform textarea{width:100%;border:0;border-bottom:1px solid var(--or);border-radius:0;background:transparent;color:var(--or);font:15px/1.4 var(--mono);padding:6px 0;outline:none;resize:vertical;-webkit-appearance:none;appearance:none}
@@ -99,6 +111,7 @@ body.on-home #v-inici,body.on-home #v-inici .hi{cursor:pointer}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:11px!important;cursor:pointer}.chk input{margin:1px 0 0;accent-color:var(--or)}
 .send{align-self:flex-start;margin-top:auto;background:var(--or);color:var(--bg);border:0;border-radius:6px;font-family:var(--display);font-stretch:62%;font-size:clamp(22px,2vw,30px);line-height:1;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;height:2.2em;padding:0 1em 0 .9em;box-sizing:border-box;cursor:pointer;transition:opacity .2s}
 .send:hover{opacity:.75}
+.cstat{margin:0;font-size:12px!important;min-height:1.4em}.cstat:empty{display:none}
 .cform .msg{font-size:12px}
 @media (max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.cform .gcell{gap:14px}}
 .contact{padding:72px var(--gut) 150px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.contact a{overflow-wrap:anywhere}
@@ -400,8 +413,8 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
   <div class="view" id="v-contacte" data-view="contacte" hidden>
     <h1 class="sr">contacte</h1>
     <div class="cgrid clinks">
-      <a class="gcell clink mono-up" href="mailto:graciesstudio@gmail.com"><span>graciesstudio@gmail.com</span><i aria-hidden="true">↗</i></a>
-      <a class="gcell clink mono-up" href="https://www.instagram.com/gracies______gracies/" target="_blank" rel="noopener"><span>instagram</span><i aria-hidden="true">↗</i></a>
+      <a class="gcell clink mono-up" href="mailto:graciesstudio@gmail.com"><span>graciesstudio@gmail.com</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+      <a class="gcell clink mono-up" href="https://www.instagram.com/gracies______gracies/" target="_blank" rel="noopener"><span>instagram</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
     </div>
     <form class="cgrid cform" id="cform">
       <label class="gcell"><b>com et dius?*</b><input name="nom" required autocomplete="name"></label>
@@ -415,6 +428,7 @@ body.on-home .logo,body.flying .logo{opacity:0;pointer-events:none}
         <label class="chk mono-up"><input type="checkbox" required> accepto que facis servir aquestes dades per respondre'm</label>
         <p class="mono-up">*els camps amb asterisc són obligatoris.</p>
         <button type="submit" class="send">enviar</button>
+        <p class="cstat mono-up" id="cstat" role="status" aria-live="polite"></p>
       </div>
     </form>
   </div>
@@ -575,6 +589,7 @@ document.querySelectorAll("video").forEach(v=>io.observe(v));
 /* formulari de contacte: obre el correu amb les respostes ja escrites */
 {const f=$("#cform");if(f)f.addEventListener("submit",e=>{e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f),g=k=>(d.get(k)||"").toString().trim();
   const body=[`Nom: ${g("nom")}`,g("empresa")&&`Projecte o empresa: ${g("empresa")}`,`Tipus: ${g("tipus")}`,`Pressupost: ${g("pressupost")}`,`Correu: ${g("correu")}`,`Telèfon: ${g("telefon")}`,"",g("missatge")].filter(x=>x!==""&&x!==false).join("\n");
+  $("#cstat").textContent="s'ha obert el teu programa de correu amb el missatge preparat. si no s'obre, escriu-me a graciesstudio@gmail.com";
   location.href="mailto:graciesstudio@gmail.com?subject="+encodeURIComponent(`Nou projecte: ${g("tipus")} · ${g("nom")}`)+"&body="+encodeURIComponent(body)})}
 /* home: clic, toc o tecla per entrar a la web */
 {const enter=()=>{if(cur==="inici")location.hash="#arxiu"};
@@ -595,7 +610,7 @@ const VN_D=["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer po
 let vio=null,vp=null;
 function render(){const st=$("#vstage"),vw=$("#viewer"),n=(vp&&vp.n)||[];vw.scrollTop=0;if(vio)vio.disconnect();
   st.innerHTML=gal.map((f,k)=>{const x=n[k]||{},t=x.t||VN_T[k%VN_T.length],d=x.d||VN_D[k%VN_D.length];
-    return `<div class="vr${k%2?" alt":""}"><i class="gl t"></i><i class="gl m"></i><i class="gl l"></i><i class="gl r"></i><figure class="vf">${isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture></video>`:`<img src="${A+f}.webp" alt="" ${k>1?'loading="lazy"':''} decoding="async">`}</figure><div class="vn"><small>${String(k+1).padStart(2,"0")} / ${String(gal.length).padStart(2,"0")}</small><b>${t}</b><p>${d}</p></div></div>`}).join("");
+    return `<div class="vr${k%2?" alt":""}"><i class="gl t"></i><i class="gl m"></i><i class="gl l"></i><i class="gl r"></i><figure class="vf">${isV(f)?`<video src="${A+f}" autoplay muted loop playsinline disablepictureinpicture></video>`:`<img src="${A+f}.webp" alt="${(vp?vp.t:"")+", peça "+(k+1)+" de "+gal.length}" ${k>1?'loading="lazy"':''} decoding="async">`}</figure><div class="vn"><small>${String(k+1).padStart(2,"0")} / ${String(gal.length).padStart(2,"0")}</small><b>${t}</b><p>${d}</p></div></div>`}).join("");
   if(reduce||!("IntersectionObserver" in window)){st.querySelectorAll(".vr").forEach(x=>x.classList.add("in"));return}
   vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");vio.unobserve(en.target)}}),{root:vw,rootMargin:"0px 0px -15% 0px",threshold:.12});
   st.querySelectorAll(".vr").forEach(x=>vio.observe(x))}
@@ -603,10 +618,13 @@ function render(){const st=$("#vstage"),vw=$("#viewer"),n=(vp&&vp.n)||[];vw.scro
 {let rq=0;$("#viewer").addEventListener("scroll",()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const lim=innerHeight*.85;document.querySelectorAll("#vstage .vr:not(.in)").forEach(r=>{if(r.getBoundingClientRect().top<lim){r.classList.add("in");vio&&vio.unobserve(r)}})})},{passive:true})}
 
 function auto(){}
-function openViewer(i){const p=PROJECTS[i];vp=p;gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("viewing");auto();$("#vclose").focus();if(!vh){try{history.pushState({viewer:1},"");vh=true}catch(e){}}}
-function closeViewer(){clearTimeout(atm);rtok++;if(vio)vio.disconnect();document.body.classList.remove("viewing");$("#viewer").hidden=true;$("#vstage").innerHTML="";document.body.style.overflow="";if(vh){vh=false;history.back()}}
+let vOpener=null;
+function openViewer(i){const p=PROJECTS[i];vOpener=document.activeElement;vp=p;gal=p.m;gi=0;$("#vt").textContent=p.t;$("#vdesc").textContent=p.d||"";render();$("#viewer").hidden=false;document.body.style.overflow="hidden";document.body.classList.add("viewing");$("#top").inert=$("#sfoot").inert=$(".nav").inert=true;auto();$("#vclose").focus();if(!vh){try{history.pushState({viewer:1},"");vh=true}catch(e){}}}
+function closeViewer(){clearTimeout(atm);rtok++;if(vio)vio.disconnect();document.body.classList.remove("viewing");$("#top").inert=$("#sfoot").inert=$(".nav").inert=false;$("#viewer").hidden=true;if(vOpener&&vOpener.isConnected&&!vOpener.closest("[hidden]"))vOpener.focus({preventScroll:true});vOpener=null;$("#vstage").innerHTML="";document.body.style.overflow="";if(vh){vh=false;history.back()}}
 $("#vclose").onclick=closeViewer;
-addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer()});
+addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="Escape")closeViewer();
+  /* el focus es queda dins del visor */
+  if(e.key==="Tab"){const f=[...$("#viewer").querySelectorAll("button,a[href],video,[tabindex]:not([tabindex=\"-1\"])")].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
 /* scrollbar propi */
 {const sb=$(".sb"),th=$(".sb-thumb");let t,drag=null;
